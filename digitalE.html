@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ثورة رقمية في حياتنا - الصف التاسع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef6fb;--card:#fff;--ink:#0f2a44;--acc:#0a7bc2;--ok:#1a9e5c;--bad:#d63b3b;--gold:#f2b705}
+@media (prefers-color-scheme: dark){:root:not([data-theme=light]){--bg:#0c1a27;--card:#152636;--ink:#e6f1fb;--acc:#4fb3ef;--ok:#3fcf86;--bad:#ff6b6b}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+header{background:linear-gradient(135deg,#0a5fa0,#14b8c4);color:#fff;text-align:center;padding:18px 12px}
+header h1{margin:0;font-size:1.4rem}
+header p{margin:4px 0 0;opacity:.9;font-size:.9rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--card);position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+nav button{flex:0 0 auto;border:0;border-radius:20px;padding:8px 14px;background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+nav button.on{background:var(--acc);color:#fff}
+section{display:none;padding:14px;max-width:760px;margin:auto}
+section.on{display:block}
+.card{background:var(--card);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+h2{color:var(--acc);margin:4px 0 8px;font-size:1.25rem}
+.btn{border:0;border-radius:12px;padding:10px 16px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin:4px 2px;touch-action:manipulation}
+.btn.alt{background:#7a8ea3}
+.btn:active{transform:scale(.97)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--bg);border-radius:14px;padding:12px;text-align:center;cursor:pointer;border:2px solid transparent;transition:.2s}
+.tile:hover{border-color:var(--acc)}
+.tile .ic{font-size:2rem}
+.tile b{display:block;margin-top:4px}
+.info{display:none;margin-top:8px;font-size:.92rem}
+.tile.open .info{display:block}
+.slot{border:2px dashed var(--acc);border-radius:12px;padding:10px;min-height:64px;text-align:center;cursor:pointer;background:var(--bg);font-size:.9rem}
+.slot.sel{border-style:solid;box-shadow:0 0 0 3px var(--gold)}
+.slot.ok{border-style:solid;border-color:var(--ok);color:var(--ok);font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tray button{border:2px solid var(--acc);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer}
+.tray button:disabled{opacity:.35;border-color:#999}
+.shake{animation:sh .4s}
+@keyframes sh{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.msg{min-height:26px;font-weight:600;margin-top:8px}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+.lamp{width:70px;height:70px;border-radius:50%;background:#444;margin:10px auto;transition:.15s;box-shadow:none}
+.lamp.lit{background:radial-gradient(circle,#fff6a0,#ff3b3b);box-shadow:0 0 40px 10px rgba(255,80,60,.7)}
+.track{position:relative;height:16px;background:#cfe6f5;border-radius:8px;overflow:hidden;margin:10px 0}
+.e{position:absolute;top:4px;width:8px;height:8px;border-radius:50%;background:var(--acc);opacity:0}
+.track.on .e{opacity:1;animation:mv 1.2s linear infinite}
+@keyframes mv{from{left:-5%}to{left:105%}}
+.sw{width:90px;height:44px;border-radius:24px;background:#8a9aaa;position:relative;margin:auto;cursor:pointer;transition:.2s;border:0}
+.sw::after{content:"";position:absolute;top:5px;left:5px;width:34px;height:34px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--ok)}
+.sw.on::after{left:51px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.stat{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.9rem;background:var(--bg);border-radius:10px;padding:8px 12px}
+.opt{display:block;width:100%;text-align:right;margin:6px 0;border:2px solid var(--acc);background:var(--card);color:var(--ink);border-radius:12px;padding:10px;font:inherit;cursor:pointer}
+.opt.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.credit{text-align:center;font-size:.9rem;padding:20px;opacity:.85}
+.speak{float:left;margin-left:0}
+.tbl{width:100%;border-collapse:collapse;text-align:center;margin:8px 0}.tbl th,.tbl td{border:1px solid #9bb;padding:6px}.spin{display:inline-block;animation:rot 1s linear infinite}.scr{background:#0f2a1a;color:#8dff7a;font-family:monospace;font-size:1.5rem;border-radius:10px;padding:10px;text-align:center;direction:ltr;letter-spacing:1px;max-width:320px;margin:8px auto}
+@keyframes rot{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ثورة رقمية في حياتنا</h1>
+  <p>الوحدة الثانية: عالم رقمي · الصف التاسع · مادة التكنولوجيا</p>
+</header>
+
+<nav>
+  <button class="on" onclick="go(0)">1 · مقدمة</button>
+  <button onclick="go(1)">2 · رقمي أم تناظري</button>
+  <button onclick="go(2)">3 · تعرّف على القطع</button>
+  <button onclick="go(3)">4 · الترانزستور مفتاح</button>
+  <button onclick="go(4)">5 · دارة الكتاب (ص29)</button>
+  <button onclick="go(5)">6 · الدارتان (ص31)</button>
+  <button onclick="go(6)">7 · اختبر نفسك</button>
+  
+</nav>
+
+<!-- 1 -->
+<section class="on">
+  <div class="card">
+    <button class="btn speak" onclick="say(document.getElementById('t1').innerText)">🔊 استمع</button>
+    <h2>مرحبًا بك في عالم الإلكترونيات</h2>
+    <div id="t1">
+      الثورة الرقمية غيّرت حياتنا اليومية. نستخدم اليوم الهواتف الذكية والساعات الرقمية والأجهزة المنزلية، وكلها تعتمد على دارات إلكترونية صغيرة. في هذا الدرس ستتعرّف على الإلكترونيات الرقمية، وعلى القطع التي تبني الدارات، وستركّب دارة حقيقية بنفسك، وتكتشف كيف يعمل الترانزستور كمفتاح.
+    </div>
+    <p><b>أهداف الدرس:</b></p>
+    <ul>
+      <li>التعرّف إلى الإلكترونيات الرقمية وأثرها في حياتنا.</li>
+      <li>التعرّف إلى تطبيقات ودارات مستخدمة في الإلكترونيات.</li>
+      <li>التعرّف إلى تقنية الدارات المتكاملة وأثرها في الصناعة.</li>
+      <li>تصميم مشروع تكنولوجي وتنفيذه باستخدام الدارات.</li>
+    </ul>
+    <button class="btn" onclick="go(1)">ابدأ الدرس ←</button>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <div class="card">
+    <h2>الساعة الرقمية والساعة التناظرية</h2>
+    <p>اضغط على كل ساعة لتعرف الفرق بينهما.</p>
+    <div class="grid">
+      <div class="tile" onclick="this.classList.toggle('open');say(this.querySelector('.info').innerText)">
+        <div class="ic">⌚</div><b>ساعة رقمية</b>
+        <div class="info">تعرض الوقت بأرقام مباشرة. تعمل بدوائر إلكترونية تحسب الزمن بدقة، ولا تحتوي على عقارب.</div>
+      </div>
+      <div class="tile" onclick="this.classList.toggle('open');say(this.querySelector('.info').innerText)">
+        <div class="ic">🕰️</div><b>ساعة تناظرية</b>
+        <div class="info">تعتمد على عقارب تتحرك حركة متصلة لتمثيل الزمن، وتعمل بآليات ميكانيكية.</div>
+      </div>
+    </div>
+    <div class="card" style="background:var(--bg)">
+      <b>لماذا الإلكترونيات الرقمية مهمة؟</b>
+      <p>لأنها تُستخدم في كل الأجهزة الحديثة، وتعتمد على قيمتين فقط: <b>تشغيل</b> و<b>إيقاف</b>، وهذا يجعلها دقيقة وسريعة وقابلة للتطوير.</p>
+    </div>
+    <button class="btn" onclick="go(2)">التالي ←</button>
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <div class="card">
+    <h2>تعرّف على القطع الإلكترونية</h2>
+    <p>اضغط على كل قطعة لتعرف اسمها ووظيفتها.</p>
+    <div class="grid" id="parts"></div>
+  </div>
+  <div class="card">
+    <button class="btn" onclick="go(3)">التالي: الترانزستور ←</button>
+  </div>
+</section>
+
+
+<!-- 5 -->
+<section>
+  <div class="card">
+    <h2>الترانزستور مفتاح إلكتروني</h2>
+    <p>شغّل المفتاح وغيّر قيمة المقاومة R2 لتلاحظ تأثيرها في شدة إضاءة LED. (القيم تقريبية للتوضيح.)</p>
+    <div style="text-align:center">
+      <button class="sw" id="swS" onclick="toggleSim()"></button>
+      <div id="swT">المفتاح S: مفتوح</div>
+    </div>
+    <p><b>قيمة R2:</b> <span id="rv"></span></p>
+    <input type="range" id="rs" min="0" max="100" value="0" oninput="sim()">
+    <div class="lamp" id="slamp"></div>
+    <div class="track" id="track"></div>
+    <div class="stat"><span id="ib"></span><span id="lt"></span></div>
+    <div class="card" style="background:var(--bg)">
+      <b>ماذا تلاحظ؟</b>
+      <p>كلما زادت المقاومة قلّ تيار القاعدة، فيقل تيار المجمع وتخفت الإضاءة. وعند إغلاق المفتاح يصل تيار كافٍ للقاعدة فيعمل الترانزستور كـ<b>مفتاح مغلق</b> يسمح بمرور التيار إلى LED.</p>
+    </div>
+  </div>
+  <div class="card"><button class="btn" onclick="go(4)">ركّب دارة الكتاب ←</button></div>
+</section>
+
+<!-- 5: دارة ص29 -->
+<section>
+  <div class="card">
+    <h2>دارة الكتاب (صفحة 29)</h2>
+    <p>ركّب كل قطعة في خانتها، ثم اختر جهاز الحمل (LED أو الجرس أو المحرك) لطرفي A وB.</p>
+    <div id="c_A"></div><div class="msg" id="m_A"></div><div class="tray" id="t_A"></div>
+  </div>
+  <div class="card" id="test_A" style="display:none">
+    <h2>🧪 اختبار الدارة</h2>
+    <p>غيّر درجة الحرارة لتتغير مقاومة الثرمستور، ثم شغّل المفتاح S.</p>
+    <p>درجة الحرارة: <b id="tvA">25</b> °C</p>
+    <input type="range" id="tA" min="0" max="50" value="25" oninput="updA()">
+    <div style="text-align:center"><button class="btn" id="swA" onclick="togA()">تشغيل المفتاح S</button></div>
+    <div id="loadA" style="text-align:center;min-height:70px"></div>
+    <div class="stat"><span id="rthA"></span><span id="ibA"></span></div>
+    <div class="msg" id="stA"></div>
+  </div>
+  <div class="card"><button class="btn" onclick="go(5)">التالي: الدارتان والجدولان ←</button></div>
+</section>
+
+<!-- 6: دارتا ص31 -->
+<section>
+  <div class="card">
+    <h2>الدارة (أ) والدارة (ب) (صفحة 31)</h2>
+    <p>ركّب الدارة (أ) أولًا، ثم الدارة (ب).</p>
+    <h3>الدارة (أ)</h3>
+    <div id="c_U"></div><div class="msg" id="m_U"></div><div class="tray" id="t_U"></div>
+    <h3>الدارة (ب)</h3>
+    <div id="c_V"></div><div class="msg" id="m_V"></div><div class="tray" id="t_V"></div>
+  </div>
+  <div class="card">
+    <h2>الجدول الأول: الدارة (أ)</h2>
+    <p>اضغط زر القيمة ليضبط الجهاز المقاومة R2 ويقيس فرق الجهد على طرفي LED ويسجله.</p>
+    <table class="tbl"><tr><th>قيمة R2</th><th>1MΩ</th><th>500KΩ</th><th>100KΩ</th><th>10KΩ</th><th>1KΩ</th></tr>
+    <tr><th>فرق الجهد (V)</th><td id="u0">—</td><td id="u1">—</td><td id="u2">—</td><td id="u3">—</td><td id="u4">—</td></tr></table>
+    <div class="stat" id="scrU">جهاز DMM: بانتظار القياس</div>
+    <div style="text-align:center">
+      <div id="dmmU"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>الجدول الثاني: الدارة (ب)</h2>
+    <p>اضغط زر حالة المفتاح S ليقيس الجهاز فرق الجهد ويسجله.</p>
+    <table class="tbl"><tr><th>حالة المفتاح S</th><th>مفتوح</th><th>مغلق</th></tr>
+    <tr><th>فرق الجهد (V)</th><td id="v0">—</td><td id="v1">—</td></tr></table>
+    <div class="stat" id="scrV">جهاز DMM: بانتظار القياس</div>
+    <div style="text-align:center">
+      <div id="dmmV"></div>
+    </div>
+  </div>
+  <div class="card" id="concl" style="display:none">
+    <h2>استنتاج الفرق بين الدارتين</h2>
+    <p>في الدارة (ب) يعمل الترانزستور بحالتين فقط: مغلق فيضيء LED بجهد تقريبي 1.8 V، أو مفتوح فيكون الجهد صفرًا. أي أن التحكم <b>رقمي</b> (تشغيل وإيقاف).</p>
+    <p>في الدارة (أ) تتغير المقاومة R2 بشكل متصل، فيتغير تيار القاعدة تدريجيًا، ويتغير جهد LED وشدة إضاءته تدريجيًا. أي أن التحكم <b>تناظري</b> (متدرج).</p>
+    <p><b>الخلاصة:</b> الترانزستور يعمل مفتاحًا في الدارتين، لكن طريقة التحكم بتيار القاعدة هي التي تحدد الفرق بينهما.</p>
+    <textarea rows="5" style="width:100%;font:inherit;padding:8px;border-radius:10px" placeholder="اكتب تقريرك هنا..."></textarea>
+  </div>
+  <div class="card"><button class="btn alt" onclick="go(6)">اختبر فهمك ←</button></div>
+</section>
+
+<!-- 6 -->
+<section>
+  <div class="card">
+    <h2>اختبر نفسك</h2>
+    <div id="quiz"></div>
+    <div class="msg" id="score"></div>
+    <button class="btn alt" onclick="resetQuiz()">إعادة الاختبار</button>
+  </div>
+  <div class="credit">
+    تصميم: الأستاذ فادي أبو الكباش · عسقلان<br>
+    <b>EduTech</b>
+  </div>
+</section>
+
+<script>
+/* ---------- Voice & sound ---------- */
+const synth = window.speechSynthesis;
+function say(t){
+  if(!synth) return;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang = 'ar-SA'; u.rate = 0.95;
+  synth.speak(u);
+}
+let ac;
+function beep(f=660,d=.15){
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = f; o.connect(g); g.connect(ac.destination);
+    g.gain.value = .08; o.start(); o.stop(ac.currentTime + d);
+  }catch(e){}
+}
+
+/* ---------- Navigation ---------- */
+function go(i){
+  document.querySelectorAll('section').forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.querySelectorAll('nav button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- Section 3: parts ---------- */
+const parts = [
+  {ic:'🔴',n:'LED (ثنائي باعث للضوء)',d:'يضيء عند مرور التيار فيه في الاتجاه الصحيح، ويُستخدم في المؤشرات والإضاءة.'},
+  {ic:'➡️',n:'الثنائي (Diode)',d:'يسمح بمرور التيار في اتجاه واحد فقط، ويحمي الدارة من التيار العكسي.'},
+  {ic:'⚡',n:'ثنائي زينر 4.7V',d:'يحافظ على جهد ثابت تقريبًا عند قيمة محددة، ويُستخدم لتنظيم الجهد.'},
+  {ic:'🌤️',n:'المقاومة الضوئية LDR',d:'تقل مقاومتها كلما زادت شدة الضوء، وتُستخدم في أجهزة الإضاءة التلقائية.'},
+  {ic:'🌡️',n:'المقاومة الحرارية',d:'تتغير مقاومتها مع تغير درجة الحرارة، وتُستخدم في أجهزة قياس الحرارة.'},
+  {ic:'🔺',n:'الترانزستور BC548',d:'له ثلاثة أطراف: القاعدة B والمجمع C والباعث E. يعمل مفتاحًا أو مضخّمًا.'},
+  {ic:'➿',n:'المقاومة Resistor',d:'تحدّ من مرور التيار الكهربائي وتحافظ على القطع الأخرى.'},
+  {ic:'🎚️',n:'المقاومة المتغيرة',d:'تتغير قيمتها بالتدوير أو بالتحريك، وتُستخدم لضبط الصوت والإضاءة.'}
+];
+const ST='fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"';
+const ZZ=`<polyline ${ST} points="0,20 10,20 14,12 20,28 26,12 32,28 38,12 44,28 50,20 60,20"/>`;
+const SYM={
+R:ZZ,
+VR:ZZ+`<line ${ST} x1="16" y1="38" x2="48" y2="2"/><polyline ${ST} points="48,2 41,5 46,9"/>`,
+T:ZZ+`<line ${ST} x1="14" y1="36" x2="46" y2="4"/>`,
+S:`<line ${ST} x1="0" y1="20" x2="18" y2="20"/><line ${ST} x1="42" y1="20" x2="60" y2="20"/><line ${ST} x1="18" y1="20" x2="40" y2="10"/><circle cx="18" cy="20" r="2" fill="currentColor"/><circle cx="42" cy="20" r="2" fill="currentColor"/><line ${ST} x1="30" y1="4" x2="30" y2="10"/>`,
+LED:`<line ${ST} x1="0" y1="20" x2="15" y2="20"/><line ${ST} x1="45" y1="20" x2="60" y2="20"/><circle ${ST} cx="30" cy="20" r="14"/><polygon ${ST} points="22,14 38,14 30,26"/><line ${ST} x1="22" y1="26" x2="38" y2="26"/><line ${ST} x1="40" y1="4" x2="46" y2="0"/><line ${ST} x1="44" y1="10" x2="50" y2="6"/>`,
+D:`<line ${ST} x1="0" y1="20" x2="18" y2="20"/><polygon ${ST} points="18,10 18,30 38,20"/><line ${ST} x1="38" y1="10" x2="38" y2="30"/><line ${ST} x1="38" y1="20" x2="60" y2="20"/>`,
+Z:`<line ${ST} x1="0" y1="20" x2="18" y2="20"/><polygon ${ST} points="18,10 18,30 36,20"/><polyline ${ST} points="32,10 36,10 36,30 40,30"/><line ${ST} x1="40" y1="20" x2="60" y2="20"/>`,
+LDR:`<line ${ST} x1="0" y1="20" x2="16" y2="20"/><line ${ST} x1="44" y1="20" x2="60" y2="20"/><circle ${ST} cx="30" cy="20" r="14"/><polyline ${ST} points="20,20 24,13 28,27 32,13 36,27 40,20"/>`,
+Q:`<circle ${ST} cx="30" cy="20" r="16"/><line ${ST} x1="0" y1="20" x2="22" y2="20"/><line ${ST} x1="22" y1="11" x2="22" y2="29"/><line ${ST} x1="22" y1="15" x2="32" y2="5"/><line ${ST} x1="22" y1="25" x2="32" y2="35"/><line ${ST} x1="32" y1="5" x2="32" y2="0"/><line ${ST} x1="32" y1="35" x2="32" y2="40"/><polygon fill="currentColor" points="32,35 26,31 29,27"/>`
+};
+const W=s=>`<svg viewBox="0 0 60 40" width="90" height="60" style="color:var(--ink)">${s}</svg>`;
+const SYMS=[SYM.LED,SYM.D,SYM.Z,SYM.LDR,SYM.T,SYM.Q,SYM.R,SYM.VR].map(W);
+const NAMES={S:'مفتاح S',R1:'R1 220Ω',Q:'BC548',LED:'LED',R2:'R2 100Ω',Z:'زينر',LDR:'LDR',T:'حرارية'};
+const symFor=k=>({S:'S',R1:'R',Q:'Q',LED:'LED',R2:'R',Z:'Z',LDR:'LDR',T:'T'})[k];
+document.getElementById('parts').innerHTML = parts.map((p,idx)=>
+  `<div class="tile" onclick="this.classList.toggle('open');say('${p.n}. ${p.d}')">
+     <div class="ic">${SYMS[idx]}</div><b>${p.n}</b>
+     <div class="info">${p.d}</div>
+   </div>`).join('');
+
+/* ---------- Section 4: build circuit ---------- */
+const slotsDef = [
+  {k:'S',  n:'المفتاح S',           h:'يُضغط لإغلاق الدارة'},
+  {k:'R1', n:'R1 = 220 Ω',          h:'مقاومة قاعدة الترانزستور'},
+  {k:'Q',  n:'الترانزستور BC548',   h:'يعمل مفتاحًا يتحكم بالدارة'},
+  {k:'LED',n:'الثنائي الباعث للضوء',h:'يضيء عند مرور التيار'},
+  {k:'R2', n:'R2 = 100 Ω',          h:'يحدّ من تيار LED'}
+];
+const trayDef = [
+  {k:'S',  l:'🔘 مفتاح S'},{k:'R1', l:'➿ 220 Ω'},{k:'Q',  l:'🔺 BC548'},
+  {k:'LED',l:'🔴 LED'},  {k:'R2', l:'➿ 100 Ω'},{k:'Z',  l:'⚡ زينر'},
+  {k:'LDR',l:'🌤️ LDR'},  {k:'T',  l:'🌡️ حرارية'}
+];
+let placed = Array(5).fill(null), sel = -1, used = {};
+function drawSchem(){
+  const sl=document.getElementById('slots');
+  sl.style.display='block';
+  const B={S:[60,95,44,44,90],R1:[95,185,44,28,0],Q:[185,185,40,40,0],LED:[185,125,44,44,0],R2:[185,65,44,44,90]};
+  const L={S:['S',34,99,'end'],R1:['R1 220Ω',95,160,'middle'],Q:['BC548',218,190,'start'],LED:['LED',218,129,'start'],R2:['R2 100Ω',218,69,'start']};
+  let g='<g stroke="currentColor" stroke-width="2" fill="none"><path d="M60 30 H185 V43 M185 87 V103 M185 147 V171 M185 199 V222 M60 30 V73 M60 117 V185 H73 M117 185 H165 M175 226 H195 M179 231 H191 M183 236 H187"/></g>';
+  g+='<circle cx="185" cy="30" r="3" fill="#d63b3b"/><text x="192" y="24" font-size="11" fill="#d63b3b">5V</text>';
+  ['S','R1','Q','LED','R2'].forEach((k,i)=>{
+    const [cx,cy,w,h,rot]=B[k], ok=!!placed[i], isSel=sel===i;
+    g+=`<g onclick="pick(${i})" style="cursor:${ok?'default':'pointer'}">`;
+    g+=`<rect x="${cx-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="6" fill="none" stroke="${isSel?'#f2b705':ok?'#1a9e5c':'#0a7bc2'}" stroke-width="${isSel?3:1.5}" stroke-dasharray="${ok?'':'4 3'}"/>`;
+    if(ok) g+=`<g color="currentColor" transform="translate(${cx},${cy}) rotate(${rot}) scale(0.7) translate(-30,-20)">${SYM[symFor(placed[i])]}</g>`;
+    else g+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" fill="#0a7bc2">${i+1}</text>`;
+    g+='</g>';
+    if(ok) g+=`<text x="${L[k][1]}" y="${L[k][2]}" text-anchor="${L[k][3]}" font-size="11" fill="currentColor">${L[k][0]}</text>`;
+  });
+  sl.innerHTML=`<svg viewBox="0 0 280 245" style="width:100%;max-width:420px;display:block;margin:auto;color:var(--ink)">${g}</svg>`;
+  document.getElementById('tray').innerHTML=trayDef.map(t=>`<button ${used[t.k]?'disabled':''} onclick="place('${t.k}',this)"><svg viewBox="0 0 60 40" width="60" height="40" style="display:block;margin:auto;color:var(--ink)">${SYM[symFor(t.k)]}</svg>${NAMES[t.k]}</button>`).join('');
+}
+function renderBuild(){ drawSchem(); return;
+  document.getElementById('slots').innerHTML = slotsDef.map((s,i)=>{
+    const cls = 'slot' + (sel===i?' sel':'') + (placed[i]?' ok':'');
+    const txt = placed[i] ? slotsDef[i].n : `<small>${s.h}</small><br>(فارغة)`;
+    return `<div class="${cls}" id="sl${i}" onclick="pick(${i})">${txt}</div>`;
+  }).join('');
+  document.getElementById('tray').innerHTML = trayDef.map(t=>
+    `<button ${used[t.k]?'disabled':''} onclick="place('${t.k}',this)">${t.l}</button>`).join('');
+}
+function pick(i){
+  if(placed[i]) return;
+  sel = i; setMsg('اختر الآن القطعة المناسبة من الصندوق.','');
+  renderBuild();
+}
+function setMsg(t,c){
+  const m = document.getElementById('bmsg'); m.textContent = t; m.className = 'msg '+c;
+  say(t);
+}
+function place(k,btn){
+  if(sel<0){ setMsg('اختر خانة في الدارة أولًا','bad'); return; }
+  if(slotsDef[sel].k === k){
+    placed[sel] = k; used[k] = true; beep(880);
+    setMsg('أحسنت! القطعة في مكانها الصحيح','good');
+    sel = -1; renderBuild();
+    if(placed.every(Boolean)){
+      document.getElementById('testPanel').style.display='block';
+      setMsg('🎉 تم تركيب الدارة بنجاح','good');
+    }
+  }else{
+    beep(220); btn.classList.add('shake');
+    setTimeout(()=>btn.classList.remove('shake'),400);
+    setMsg('هذه ليست القطعة الصحيحة لهذه الخانة، جرّب مرة أخرى','bad');
+  }
+}
+let bOn = false;
+function bkeyDown(){ bOn = true; updB(); }
+function bkeyUp(){ if(bOn){ bOn=false; updB(); } }
+function updB(){
+  document.getElementById('blamp').classList.toggle('lit',bOn);
+  document.getElementById('bstate').textContent = bOn ? 'المفتاح مغلق: المصباح مضيء' : 'المفتاح مفتوح: المصباح مطفأ';
+  if(bOn) beep(520,.08);
+}
+
+/* ---------- Section 5: transistor simulator ---------- */
+let simOn = false;
+function toggleSim(){
+  simOn = !simOn;
+  document.getElementById('swS').classList.toggle('on',simOn);
+  document.getElementById('swT').textContent = simOn ? 'المفتاح S: مغلق' : 'المفتاح S: مفتوح';
+  sim();
+}
+function Rval(){ return Math.pow(10, 3 + 3*document.getElementById('rs').value/100); }
+function fmtR(r){ return r>=1e6 ? (r/1e6).toFixed(2)+' MΩ' : r>=1000 ? (r/1000).toFixed(1)+' kΩ' : Math.round(r)+' Ω'; }
+function sim(){
+  const R = Rval();
+  document.getElementById('rv').textContent = fmtR(R);
+  const ib = simOn ? 4.3/(R+220) : 0;          // base current (A), approximate
+  const b = Math.min(1, ib/0.0005);             // saturates near 0.5 mA
+  const lamp = document.getElementById('slamp');
+  lamp.style.background = `radial-gradient(circle,#fff6a0,#ff3b3b)`;
+  lamp.style.opacity = (0.05 + 0.95*b).toFixed(2);
+  lamp.style.boxShadow = `0 0 ${Math.round(40*b)}px ${Math.round(10*b)}px rgba(255,80,60,${(0.7*b).toFixed(2)})`;
+  document.getElementById('track').classList.toggle('on', b>0.02);
+  document.getElementById('ib').textContent = 'تيار القاعدة: ' + (ib>=0.001? (ib*1000).toFixed(2)+' mA' : (ib*1e6).toFixed(1)+' µA');
+  document.getElementById('lt').textContent = b>0.5 ? 'إضاءة: قوية' : b>0.05 ? 'إضاءة: خافتة' : 'إضاءة: مطفأ';
+}
+sim();
+
+/* ---------- Section 6: quiz ---------- */
+const Q = [
+  {q:'ما وظيفة الثنائي الباعث للضوء LED؟',o:['يخزن الطاقة','يضيء عند مرور التيار فيه','يقيس الحرارة','يغيّر الجهد'],a:1},
+  {q:'يعمل الترانزستور في الدارة كـ:',o:['مقاومة ثابتة','مكثف','مفتاح يتحكم بمرور التيار','مصدر للطاقة'],a:2},
+  {q:'تقل مقاومة المقاومة الضوئية LDR عندما:',o:['تقل شدة الضوء','تزداد شدة الضوء','ترتفع الحرارة فقط','ينقطع التيار'],a:1},
+  {q:'حصل مخترعو الترانزستور على جائزة نوبل عام:',o:['1946','1956','1966','1976'],a:1}
+];
+let qi=0, score=0;
+function resetQuiz(){ qi=0; score=0; document.getElementById('score').textContent=''; showQ(); }
+function showQ(){
+  const box = document.getElementById('quiz');
+  if(qi>=Q.length){
+    box.innerHTML = '';
+    document.getElementById('score').textContent = `نتيجتك: ${score} من ${Q.length} ${score===Q.length?'🏆 ممتاز!':''}`;
+    say(`نتيجتك ${score} من ${Q.length}`);
+    return;
+  }
+  const item = Q[qi];
+  box.innerHTML = `<p><b>${qi+1}. ${item.q}</b></p>` +
+    item.o.map((o,i)=>`<button class="opt" onclick="answer(${i})">${o}</button>`).join('');
+  say(item.q);
+}
+function answer(i){
+  const item = Q[qi];
+  const btns = document.querySelectorAll('#quiz .opt');
+  btns.forEach(b=>b.disabled=true);
+  btns[item.a].classList.add('right');
+  if(i===item.a){ score++; beep(880); say('إجابة صحيحة'); }
+  else { btns[i].classList.add('wrong'); beep(220); say('إجابة خاطئة، الإجابة الصحيحة: '+item.o[item.a]); }
+  setTimeout(()=>{ qi++; showQ(); }, 1600);
+}
+showQ();
+const ST2=ST;
+Object.assign(SYM,{
+BAT:`<line ${ST} x1="0" y1="20" x2="26" y2="20"/><line ${ST} x1="26" y1="10" x2="26" y2="30"/><line ${ST} x1="34" y1="15" x2="34" y2="25"/><line ${ST} x1="34" y1="20" x2="60" y2="20"/>`,
+BZ:`<line ${ST} x1="0" y1="20" x2="18" y2="20"/><line ${ST} x1="42" y1="20" x2="60" y2="20"/><rect ${ST} x="18" y="11" width="24" height="18" rx="3"/><text x="30" y="24" font-size="10" text-anchor="middle" fill="currentColor">BZ</text>`,
+M:`<line ${ST} x1="0" y1="20" x2="17" y2="20"/><line ${ST} x1="43" y1="20" x2="60" y2="20"/><circle ${ST} cx="30" cy="20" r="13"/><text x="30" y="25" font-size="14" font-weight="700" text-anchor="middle" fill="currentColor">M</text>`
+});
+const TY={TH:{s:'T',n:'مقاومة حرارية 220Ω'},RB:{s:'R',n:'مقاومة 3.3kΩ'},Q:{s:'Q',n:'ترانزستور BC548'},R100:{s:'R',n:'مقاومة 100Ω'},Z:{s:'Z',n:'زينر 4.7V'},SW:{s:'S',n:'مفتاح S'},BAT:{s:'BAT',n:'بطارية 9V'},LED:{s:'LED',n:'LED'},BZ:{s:'BZ',n:'جرس BZ'},M:{s:'M',n:'محرك M'},LDR:{s:'LDR',n:'LDR'},RA:{s:'R',n:'مقاومة 100Ω'},RC:{s:'R',n:'مقاومة 100Ω'},VR:{s:'VR',n:'مقاومة متغيرة 1MΩ'},R220:{s:'R',n:'مقاومة 220Ω'}};
+const CIRC={
+A:{vb:'0 0 360 290',p:'M60 30 H300 V63 M300 107 V158 M300 202 V260 H60 M60 30 V73 M60 117 V160 H98 M142 160 H173 M60 160 V193 M60 237 V260 M202 30 V43 M202 87 V142 M202 178 V193 M202 237 V260',x:'<circle cx="60" cy="160" r="3" fill="currentColor"/><circle cx="202" cy="30" r="3" fill="currentColor"/><text x="230" y="52" font-size="12" fill="currentColor">A</text><text x="230" y="100" font-size="12" fill="currentColor">B</text>',slots:[{n:'TH',acc:['TH'],x:60,y:95,w:44,h:44,r:90,vl:'220Ω',lp:[30,100,'end']},{n:'RB',acc:['RB'],x:120,y:160,w:44,h:28,r:0,vl:'3.3kΩ',lp:[120,140,'middle']},{n:'Q',acc:['Q'],x:200,y:160,w:40,h:40,r:0,sc:.9,vl:'BC548',lp:[226,190,'start']},{n:'R',acc:['R100'],x:60,y:215,w:44,h:44,r:90,vl:'100Ω',lp:[30,218,'end']},{n:'LD',acc:['LED','BZ','M'],x:202,y:65,w:44,h:44,r:90},{n:'Z',acc:['Z'],x:202,y:215,w:44,h:44,r:90,vl:'4.7V',lp:[226,218,'start']},{n:'SW',acc:['SW'],x:300,y:85,w:44,h:44,r:90,vl:'S',lp:[328,90,'start']},{n:'BAT',acc:['BAT'],x:300,y:180,w:44,h:44,r:90,vl:'9V',lp:[328,186,'start']}],tray:['TH','RB','Q','R100','Z','SW','BAT','LED','BZ','M','LDR']},
+U:{vb:'0 0 300 260',p:'M60 30 H200 V48 M200 92 V103 M200 147 V167 M200 203 V226 M60 30 V73 M60 117 V185 H108 M152 185 H171',x:'<circle cx="200" cy="30" r="3" fill="#d63b3b"/><text x="208" y="24" font-size="12" fill="#d63b3b">5V</text><path stroke="currentColor" stroke-width="2" d="M190 226 H210 M194 231 H206 M197 236 H203"/>',slots:[{n:'R1',acc:['RA'],x:60,y:95,w:44,h:44,r:90,vl:'100Ω',lp:[30,100,'end']},{n:'VR',acc:['VR'],x:130,y:185,w:44,h:28,r:0,vl:'R2 (1MΩ)',lp:[130,166,'middle']},{n:'Q',acc:['Q'],x:198,y:185,w:40,h:40,r:0,sc:.9,vl:'BC548',lp:[224,190,'start']},{n:'R3',acc:['RC'],x:200,y:70,w:44,h:44,r:90,vl:'100Ω',lp:[224,74,'start']},{n:'LED',acc:['LED'],x:200,y:125,w:44,h:44,r:0,lp:[224,128,'start']}],tray:['RA','VR','Q','RC','LED','LDR']},
+V:{vb:'0 0 300 260',p:'M60 30 H200 V48 M200 92 V103 M200 147 V167 M200 203 V226 M60 30 V73 M60 117 V185 H98 M142 185 H171',x:'<circle cx="200" cy="30" r="3" fill="#d63b3b"/><text x="208" y="24" font-size="12" fill="#d63b3b">5V</text><path stroke="currentColor" stroke-width="2" d="M190 226 H210 M194 231 H206 M197 236 H203"/>',slots:[{n:'SW',acc:['SW'],x:60,y:95,w:44,h:44,r:90,vl:'S',lp:[30,100,'end']},{n:'R220',acc:['R220'],x:120,y:185,w:44,h:28,r:0,vl:'220Ω',lp:[120,166,'middle']},{n:'Q',acc:['Q'],x:198,y:185,w:40,h:40,r:0,sc:.9,vl:'BC548',lp:[224,190,'start']},{n:'RC',acc:['RC'],x:200,y:70,w:44,h:44,r:90,vl:'100Ω',lp:[224,74,'start']},{n:'LED',acc:['LED'],x:200,y:125,w:44,h:44,r:0,lp:[224,128,'start']}],tray:['SW','R220','Q','RC','LED','VR']}
+};
+const CS={A:{p:{},sel:null,used:{}},U:{p:{},sel:null,used:{}},V:{p:{},sel:null,used:{}}};
+let swOnA=false,prevOnA=false;
+function setM(id,t,c){const m=document.getElementById('m_'+id);m.textContent=t;m.className='msg '+(c||'');say(t);}
+function drawC(id){
+  const d=CIRC[id],st=CS[id];
+  let g=`<path stroke="currentColor" stroke-width="2" fill="none" d="${d.p}"/>${d.x}`;
+  d.slots.forEach(s=>{
+    const ok=st.p[s.n],isSel=st.sel===s.n;
+    const on=ok?'':`onclick="pickC('${id}','${s.n}')"`;
+    g+=`<g ${on} style="cursor:${ok?'default':'pointer'}">`;
+    g+=`<rect x="${s.x-s.w/2}" y="${s.y-s.h/2}" width="${s.w}" height="${s.h}" rx="6" fill="none" stroke="${isSel?'#f2b705':ok?'#1a9e5c':'#0a7bc2'}" stroke-width="${isSel?3:1.5}" stroke-dasharray="${ok?'':'4 3'}"/>`;
+    if(ok) g+=`<g color="currentColor" transform="translate(${s.x},${s.y}) rotate(${s.r}) scale(${s.sc||.7}) translate(-30,-20)">${SYM[TY[ok.type].s]}</g>`;
+    else g+=`<text x="${s.x}" y="${s.y+5}" text-anchor="middle" font-size="13" fill="#0a7bc2">؟</text>`;
+    g+='</g>';
+    if(ok&&s.lp) g+=`<text x="${s.lp[0]}" y="${s.lp[1]}" text-anchor="${s.lp[2]}" font-size="11" fill="currentColor">${s.vl||TY[ok.type].n}</text>`;
+  });
+  document.getElementById('c_'+id).innerHTML=`<svg viewBox="${d.vb}" style="width:100%;max-width:440px;display:block;margin:auto;color:var(--ink)">${g}</svg>`;
+  document.getElementById('t_'+id).innerHTML=d.tray.map(t=>`<button ${st.used[t]?'disabled':''} onclick="placeC('${id}','${t}',this)"><svg viewBox="0 0 60 40" width="56" height="38" style="display:block;margin:auto;color:var(--ink)">${SYM[TY[t].s]}</svg>${TY[t].n}</button>`).join('');
+}
+function pickC(id,n){const st=CS[id];if(st.p[n])return;st.sel=n;setM(id,'اختر الآن القطعة المناسبة من الصندوق');drawC(id);}
+function placeC(id,t,btn){
+  const st=CS[id],d=CIRC[id];
+  if(!st.sel){setM(id,'اختر خانة في الدارة أولًا','bad');return;}
+  const s=d.slots.find(x=>x.n===st.sel);
+  if(s.acc.includes(t)){
+    st.p[s.n]={type:t};st.used[t]=true;st.sel=null;beep(880);
+    setM(id,'أحسنت! تم تركيب '+TY[t].n,'good');drawC(id);
+    if(d.slots.every(x=>st.p[x.n])){setM(id,'🎉 اكتملت الدارة','good');onDone(id);}
+  }else{beep(220);btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),400);setM(id,'هذه القطعة ليست المناسبة لهذه الخانة','bad');}
+}
+function onDone(id){
+  CS[id].done=true;if(id==='U')updDMM();if(id==='V')updV();
+  if(id==='A'){document.getElementById('test_A').style.display='block';updA();}
+}
+function togA(){swOnA=!swOnA;document.getElementById('swA').textContent=swOnA?'إيقاف المفتاح S':'تشغيل المفتاح S';updA();}
+function updA(){
+  const t=+document.getElementById('tA').value;
+  document.getElementById('tvA').textContent=t;
+  const Rth=220*Math.pow(0.5,(t-25)/5);
+  const Vn=swOnA?900/(Rth+100):0;
+  const ib=Vn>0.7?(Vn-0.7)/3300:0;
+  const on=ib>=0.00005;
+  const type=(CS.A.p.LD||{}).type;
+  if(on&&!prevOnA&&type==='BZ')beep(700,.4);
+  prevOnA=on;
+  document.getElementById('rthA').textContent='مقاومة الثرمستور: '+Math.round(Rth)+' Ω';
+  document.getElementById('ibA').textContent='تيار القاعدة: '+(ib*1e6).toFixed(0)+' µA';
+  document.getElementById('stA').textContent=on?'✅ الحمل يعمل':'⛔ الحمل متوقف';
+  document.getElementById('loadA').innerHTML=type==='BZ'?`<div style="font-size:3rem">${on?'🔔':'🔕'}</div>`:type==='M'?`<div style="font-size:3rem" class="${on?'spin':''}">⚙️</div>`:`<div class="lamp ${on?'lit':''}"></div>`;
+}
+const UV=[{l:'1MΩ',r:1e6},{l:'500KΩ',r:5e5},{l:'100KΩ',r:1e5},{l:'10KΩ',r:1e4},{l:'1KΩ',r:1e3}];
+const filled={u:{},v:{}};
+function vLED(I){if(I<=0)return 0;const Is=1.8e-17;return +Math.min(1.9,0.0518*Math.log(I/Is)).toFixed(2);}
+function vU(R){const ib=4.3/(R+100);return vLED(Math.min(200*ib,0.032));}
+function vV(sw){return sw?vLED(Math.min(200*4.3/220,0.032)):0;}
+function measU(i){
+  if(!CS.U.done){document.getElementById('scrU').textContent='ركّب الدارة (أ) أولًا';return;}
+  const v=vU(UV[i].r);
+  document.getElementById('u'+i).textContent=v.toFixed(2);
+  document.getElementById('scrU').textContent=`R2 = ${UV[i].l}  ←  V_LED = ${v.toFixed(2)} V`;
+  filled.u[i]=1;beep(600,.1);checkConcl();
+}
+function measV(sw){
+  if(!CS.V.done){document.getElementById('scrV').textContent='ركّب الدارة (ب) أولًا';return;}
+  const v=sw?1.8:0,i=sw?1:0;
+  document.getElementById('v'+i).textContent=v.toFixed(2);
+  document.getElementById('scrV').textContent=`S ${sw?'مغلق':'مفتوح'}  ←  V_LED = ${v.toFixed(2)} V`;
+  filled.v[i]=1;beep(600,.1);checkConcl();
+}
+function checkConcl(){
+  if(Object.keys(filled.u).length===5&&Object.keys(filled.v).length===2){
+    document.getElementById('concl').style.display='block';
+    say('أحسنت، تم تعبئة الجدولين. راجع الاستنتاج');
+  }
+}
+drawC('A');drawC('U');drawC('V');updA();
+const DET=[1e6,5e5,2e5,1e5,5e4,1e4,5e3,2e3,1e3];
+const DETL=['1.00 MΩ','500.0 kΩ','200.0 kΩ','100.0 kΩ','50.0 kΩ','10.00 kΩ','5.00 kΩ','2.00 kΩ','1.00 kΩ'];
+const DM={U:{mode:'R',idx:0}};
+let swV=false,dragU=false;
+const angOf=i=>-135+i*270/8;
+function dmmKnob(){let dots='';for(let i=0;i<9;i++){const a=angOf(i)*Math.PI/180;dots+=`<circle cx="${(60+58*Math.sin(a)).toFixed(1)}" cy="${(60-58*Math.cos(a)).toFixed(1)}" r="3" fill="#ccc"/>`;}return `<svg id="knU" viewBox="-10 -10 140 140" width="160" height="160" style="touch-action:none;cursor:grab;display:block;margin:auto">${dots}<g id="kgU" transform="rotate(${angOf(DM.U.idx)} 60 60)"><circle cx="60" cy="60" r="40" fill="#ddd" stroke="#555" stroke-width="3"/><line x1="60" y1="60" x2="60" y2="24" stroke="#d63b3b" stroke-width="6" stroke-linecap="round"/></g></svg>`;}
+function setKnob(i){DM.U.idx=i;document.getElementById('kgU').setAttribute('transform',`rotate(${angOf(i)} 60 60)`);beep(300,.03);updDMM();}
+function bindKnob(){const el=document.getElementById('knU');let drag=false;const rot=e=>{const r=el.getBoundingClientRect();const th=Math.atan2(e.clientX-(r.left+r.width/2),(r.top+r.height/2)-e.clientY)*180/Math.PI;const c=Math.max(-135,Math.min(135,th));const i=Math.round((c+135)/270*8);if(i!==DM.U.idx)setKnob(i);};el.addEventListener('pointerdown',e=>{drag=true;el.setPointerCapture(e.pointerId);rot(e);});el.addEventListener('pointermove',e=>{if(drag)rot(e);});const end=()=>{drag=false;};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);}
+function modeU(m){DM.U.mode=m;updDMM();}
+function updDMM(){const s=document.getElementById('scrU2');if(!s)return;const i=DM.U.idx;s.textContent=DM.U.mode==='R'?'R2 = '+DETL[i]:(CS.U.done?'V = '+vU(DET[i]).toFixed(2)+' V':'ركّب الدارة (أ) أولًا');}
+function recDMM(){const r=DET[DM.U.idx];if(!CS.U.done){say('ركّب الدارة (أ) أولًا');return;}if(DM.U.mode!=='V'){say('بدّل إلى وضع V أولًا');return;}const k=UV.findIndex(x=>x.r===r);if(k<0){say('اختر إحدى قيم الجدول');return;}document.getElementById('u'+k).textContent=vU(r).toFixed(2);filled.u[k]=1;beep(600,.1);checkConcl();}
+function pressV(on){swV=on;updV();}
+function updV(){const s=document.getElementById('scrV2');if(s)s.textContent=CS.V.done?'V = '+vV(swV).toFixed(2)+' V':'ركّب الدارة (ب) أولًا';}
+function recV(){if(!CS.V.done){say('ركّب الدارة (ب) أولًا');return;}const c=swV?1:0;document.getElementById('v'+c).textContent=vV(swV).toFixed(2);filled.v[c]=1;beep(600,.1);checkConcl();}
+document.getElementById('dmmU').innerHTML=`<div style="background:#2b2b2b;color:#eee;border-radius:18px;padding:12px;max-width:340px;margin:10px auto"><div class="scr" id="scrU2">—</div><div style="display:flex;gap:6px;justify-content:center;margin:8px 0;flex-wrap:wrap"><button class="btn" onclick="modeU('R')">Ω مقاومة</button><button class="btn" onclick="modeU('V')">V فرق الجهد</button></div>${dmmKnob()}<p style="font-size:.85rem;text-align:center;margin:6px 0">لُفّ ذراع المقاومة المتغيرة R2 لاختيار القيمة</p></div><div style="text-align:center"><button class="btn" onclick="recDMM()">سجّل القراءة في الجدول</button></div>`;
+document.getElementById('dmmV').innerHTML=`<div style="background:#2b2b2b;color:#eee;border-radius:18px;padding:12px;max-width:340px;margin:10px auto"><div class="scr" id="scrV2">—</div><p style="font-size:.85rem;text-align:center;margin:6px 0">وضع V: فرق الجهد على طرفي LED</p></div><div style="text-align:center"><button class="btn" onpointerdown="pressV(true)" onpointerup="pressV(false)" onpointerleave="pressV(false)">🔘 اضغط مطولًا على المفتاح S</button><button class="btn" onclick="recV()">سجّل القراءة في الجدول</button></div>`;
+bindKnob();updDMM();updV();
+</script>
+</body>
+</html>
