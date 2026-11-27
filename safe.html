@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>السلامة في الكهرباء المنزلية - الصف السابع</title>
+<style>
+:root{--bg:#eef6ff;--card:#fff;--ink:#14213d;--main:#1565c0;--teal:#00897b;--yel:#fbc02d;--ok:#2e7d32;--bad:#d32f2f;--line:#cfe0f5;--soft:#e3f0ff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b2a;--card:#1b2a3c;--ink:#e8f1ff;--line:#2c4260;--soft:#22344a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1b2a;--card:#1b2a3c;--ink:#e8f1ff;--line:#2c4260;--soft:#22344a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:16px}
+header{background:linear-gradient(135deg,var(--main),var(--teal));color:#fff;padding:22px 20px;text-align:center}
+header h1{margin:0 0 4px;font-size:1.5rem}
+header p{margin:0;opacity:.95}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+nav .tabs{display:inline-flex;gap:6px;padding:10px 12px;max-width:100%}
+.tab{background:var(--soft);color:var(--ink);border:2px solid transparent;border-radius:999px;padding:8px 14px;font-size:.95rem;cursor:pointer;transition:transform .15s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{background:var(--main);color:#fff;border-color:var(--yel)}
+main{max-width:760px;margin:0 auto;padding:16px}
+.panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;animation:fade .35s}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{margin:0 0 10px;color:var(--main);font-size:1.25rem}
+h3{margin:14px 0 6px;font-size:1.05rem;color:var(--teal)}
+.rule{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:10px 12px;margin:8px 0}
+.rule b{color:var(--main);min-width:24px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:8px;text-align:center}
+th{background:var(--soft)}
+tr.hl td{font-weight:bold;background:#fff3c4;color:#14213d}
+input[type=range]{width:100%;accent-color:var(--main)}
+input[type=number]{width:110px;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:1rem}
+.result{margin-top:12px;padding:14px;border-radius:12px;border:2px solid;font-weight:bold}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{margin-top:9px;width:18px;height:18px;accent-color:var(--ok)}
+.check.done span{text-decoration:line-through;opacity:.6}
+.bar{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:10px 0}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--ok));transition:width .4s}
+button.btn{background:var(--main);color:#fff;border:0;border-radius:10px;padding:9px 16px;font-size:1rem;cursor:pointer;margin:4px 2px}
+button.opt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+button.opt.right{background:var(--ok);color:#fff}
+button.opt.wrong{background:var(--bad);color:#fff}
+.feedback{margin-top:8px;font-weight:bold}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:bold;color:var(--main);font-size:1.02rem}
+.formula{direction:ltr;text-align:center;background:var(--soft);border-radius:10px;padding:8px;margin:8px 0;font-family:Consolas,monospace}
+.small{font-size:.9rem;opacity:.85}
+/* scenes */
+.scene{width:100%;height:auto;border-radius:14px;background:#dff1ff;cursor:crosshair;touch-action:manipulation}
+.scene .hot{cursor:pointer;transition:filter .2s}
+.scene .hot:hover{filter:drop-shadow(0 0 6px var(--yel))}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.spark{opacity:0}
+.found .spark{animation:spark .9s infinite}
+@keyframes spark{0%,100%{opacity:0}50%{opacity:1}}
+.zap{stroke:var(--yel);stroke-width:4;fill:none;stroke-linecap:round;opacity:0}
+.found .zap{animation:spark .5s infinite}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.pulse{transform-box:fill-box;transform-origin:center}
+.scenebox{position:relative}
+.note{margin-top:10px;padding:12px;border-radius:12px;display:none}
+.note.show{display:block;animation:fade .4s}
+.note.good{background:#e8f5e9;color:#1b5e20;border:2px solid var(--ok)}
+.note.info{background:#fff8e1;color:#5d4037;border:2px solid var(--yel)}
+.sndbtn{float:left;margin-top:-4px}
+footer{text-align:center;padding:22px 16px;font-size:.95rem;background:var(--card);border-top:2px solid var(--line);margin-top:16px}
+footer b{color:var(--main)}
+</style>
+</head>
+<body>
+<header>
+  <h1>⚡ السلامة في الكهرباء المنزلية</h1>
+  <p>درس تفاعلي للصف السابع - الوحدة الثانية</p>
+  <button class="btn sndbtn" id="sndBtn" onclick="toggleSound()">🔊 الصوت: تشغيل</button>
+</header>
+
+<nav><div class="tabs" role="tablist">
+  <button class="tab" role="tab" data-tab="t1" aria-selected="true">1. الأساسيات</button>
+  <button class="tab" role="tab" data-tab="t2" aria-selected="false">2. تأثير التيار</button>
+  <button class="tab" role="tab" data-tab="t3" aria-selected="false">3. الحاسبة</button>
+  <button class="tab" role="tab" data-tab="t4" aria-selected="false">4. اكتشف الخطأ</button>
+  <button class="tab" role="tab" data-tab="t5" aria-selected="false">5. الاحتياطات</button>
+  <button class="tab" role="tab" data-tab="t6" aria-selected="false">6. الإسعاف</button>
+  <button class="tab" role="tab" data-tab="t7" aria-selected="false">7. اختبر نفسك</button>
+  <button class="tab" role="tab" data-tab="t8" aria-selected="false">8. إجابات الكتاب</button>
+</div></nav>
+
+<main>
+
+<section class="panel active" id="t1">
+  <h2>الأساسيات</h2>
+  <p>التعامل مع الكهرباء دون حيطة يعرّض حياة الناس للخطر، لأن جسم الإنسان موصل جيد للتيار.</p>
+  <div class="rule"><b>1</b><span>الصدمة الكهربائية هي مرور التيار الكهربائي خلال جسم الإنسان نتيجة ملامسته لمصدر فرق جهد.</span></div>
+  <div class="rule"><b>2</b><span>العامل الأساسي في قوة الصدمة هو <b>قيمة التيار المار في الجسم</b>، وهي تعتمد على فرق الجهد ومقاومة الجسم.</span></div>
+  <div class="rule"><b>3</b><span>أغلب الحوادث الكهربائية تحدث بسبب الإهمال أو الاستهتار أو الجهل.</span></div>
+</section>
+
+<section class="panel" id="t2">
+  <h2>تأثير التيار على جسم الإنسان</h2>
+  <p>حرّك المؤشر وشاهد التأثير:</p>
+  <table>
+    <tr><th>قيمة التيار (تماس لمدة 1 ثانية)</th><th>التأثير الفسيولوجي</th></tr>
+    <tr id="r1"><td>1 مللي أمبير</td><td>إحساس بوخز خفيف (دغدغة)</td></tr>
+    <tr id="r2"><td>5 - 10 مللي أمبير</td><td>انقباض ثابت في العضلات (لا تستطيع ترك السلك)</td></tr>
+    <tr id="r3"><td>20 - 50 مللي أمبير</td><td>انقباض عضلي داخلي (قد يقتل)</td></tr>
+    <tr id="r4"><td>أكثر من 60 مللي أمبير</td><td>انقباض عضلي داخلي (قاتل)</td></tr>
+  </table>
+  <input type="range" id="mA" min="0" max="100" step="1" value="1">
+  <div class="result" id="mAout"></div>
+</section>
+
+<section class="panel" id="t3">
+  <h2>حاسبة الصدمة</h2>
+  <p>قانون أوم: التيار = فرق الجهد ÷ المقاومة</p>
+  <div class="formula">I = V / R</div>
+  <p>فرق الجهد: <input type="number" id="V" value="220"> فولت</p>
+  <p>مقاومة الجسم: <span id="Rval">100,000</span> أوم</p>
+  <input type="range" id="R" min="1000" max="100000" step="1000" value="100000">
+  <p class="small">المقاومة عالية عندما يكون الجسم معزولاً وجافاً، وتنخفض كثيراً عند التبلل أو لبس أحذية غير عازلة.</p>
+  <div class="result" id="calcOut"></div>
+</section>
+
+<section class="panel" id="t4">
+  <h2>اكتشف الخطأ</h2>
+  <p>في كل مشهد تصرف خاطئ يسبب صدمة. اضغط على العنصر الذي تراه خطأً.</p>
+
+  <div class="scenebox" id="s1">
+    <svg class="scene" viewBox="0 0 400 240" role="img" aria-label="حمام فيه ماء ومجفف شعر موصول بالكهرباء">
+      <rect width="400" height="240" fill="#e3f2fd"/>
+      <rect x="0" y="0" width="400" height="150" fill="#bbdefb"/>
+      <rect x="0" y="190" width="400" height="50" fill="#42a5f5" opacity=".6"/>
+      <rect x="320" y="60" width="60" height="40" rx="6" fill="#8d6e63"/>
+      <text x="350" y="86" font-size="11" text-anchor="middle" fill="#fff">مقبس</text>
+      <circle cx="120" cy="90" r="22" fill="#ffcc80"/>
+      <rect x="98" y="112" width="44" height="70" rx="10" fill="#1e88e5"/>
+      <path d="M105 180 L100 230 M135 180 L140 230" stroke="#37474f" stroke-width="10"/>
+      <g class="hot" data-wrong="1" id="dryer1">
+        <rect x="170" y="165" width="90" height="26" rx="12" fill="#ef5350" transform="rotate(-8 215 178)"/>
+        <rect x="150" y="174" width="30" height="12" fill="#c62828" transform="rotate(-8 165 180)"/>
+      </g>
+      <path class="zap" d="M250 178 Q270 150 300 160 T330 110" />
+      <path d="M260 178 C 290 200, 320 170, 340 100" stroke="#37474f" stroke-width="3" fill="none"/>
+      <g class="spark"><path d="M200 150 l8 -14 l-4 14 l10 -2 l-8 14" fill="#fbc02d"/><path d="M230 150 l6 -12 l-3 12 l8 -2 l-6 12" fill="#fbc02d"/></g>
+    </svg>
+    <p class="small" style="text-align:center">لمس الماء بيد مبللة وسقوط المجفف في الماء</p>
+    <div class="note info" id="n1i"></div>
+    <div class="note good" id="n1"><b>✔ أحسنت!</b> الخطأ: مجفف الشعر في الماء والماء يوصّل التيار. الصواب: ابتعد عن الماء تماماً عند استخدام الأجهزة الكهربائية، وافصل الجهاز فوراً إذا سقط.</div>
+  </div>
+
+  <div class="scenebox" id="s2" style="margin-top:20px">
+    <svg class="scene" viewBox="0 0 400 240" role="img" aria-label="مقبس مزدحم بأجهزة كثيرة">
+      <rect width="400" height="240" fill="#e8eaf6"/>
+      <rect x="120" y="40" width="160" height="170" rx="10" fill="#cfd8dc"/>
+      <rect x="150" y="110" width="100" height="60" rx="8" fill="#f5f5f5" stroke="#90a4ae" stroke-width="3"/>
+      <g class="hot" data-wrong="1" id="adapter">
+        <rect x="165" y="112" width="70" height="20" rx="4" fill="#546e7a"/>
+        <rect x="170" y="130" width="8" height="16" fill="#fbc02d"/>
+        <rect x="190" y="130" width="8" height="16" fill="#fbc02d"/>
+        <rect x="210" y="130" width="8" height="16" fill="#fbc02d"/>
+        <rect x="150" y="150" width="90" height="16" rx="6" fill="#42a5f5" opacity=".0"/>
+      </g>
+      <g>
+        <rect x="165" y="60" width="28" height="30" rx="4" fill="#ef5350"/>
+        <rect x="200" y="60" width="28" height="30" rx="4" fill="#ab47bc"/>
+        <path d="M179 90 V112 M214 90 V112" stroke="#37474f" stroke-width="3"/>
+      </g>
+      <path d="M160 200 Q180 230 230 210 T300 225" stroke="#455a64" stroke-width="4" fill="none"/>
+      <path class="zap" d="M140 120 l12 -10 l-6 12 l12 -4 l-8 14"/>
+      <path class="zap" d="M250 118 l12 8 l-6 -10 l12 2 l-8 -14"/>
+    </svg>
+    <p class="small" style="text-align:center">عدد كبير من الأجهزة على مقبس واحد من خلال موزّع</p>
+    <div class="note info" id="n2i"></div>
+    <div class="note good" id="n2"><b>✔ أحسنت!</b> الخطأ: تحميل المقبس فوق طاقته. الصواب: وزّع الأجهزة على مقابس مختلفة، ولا تحمّل الموزّع أكثر من طاقته، لأن الأسلاك ترتفع حرارتها وقد تحترق.</div>
+  </div>
+
+  <div class="scenebox" id="s3" style="margin-top:20px">
+    <svg class="scene" viewBox="0 0 400 240" role="img" aria-label="شخص يسحب الفيشة من السلك">
+      <rect width="400" height="240" fill="#e0f2f1"/>
+      <rect x="290" y="70" width="90" height="70" rx="8" fill="#8d6e63"/>
+      <circle cx="320" cy="105" r="6" fill="#fff"/><circle cx="350" cy="105" r="6" fill="#fff"/>
+      <g class="hot" data-wrong="1" id="wire">
+        <path d="M250 120 Q230 170 190 180 T120 150" stroke="#424242" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M250 120 Q230 170 190 180 T120 150" stroke="#fbc02d" stroke-width="2" fill="none" stroke-dasharray="6 6"/>
+      </g>
+      <rect x="230" y="100" width="22" height="34" rx="4" fill="#ef5350"/>
+      <g transform="translate(70 130)">
+        <circle cx="0" cy="0" r="16" fill="#ffcc80"/>
+        <rect x="-14" y="16" width="28" height="50" rx="8" fill="#1e88e5"/>
+        <path d="M-6 66 L-10 100 M6 66 L10 100" stroke="#37474f" stroke-width="8"/>
+        <path d="M14 30 L60 0" stroke="#ffcc80" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <path class="zap" d="M150 170 l10 -8 l-4 10 l8 -4"/>
+    </svg>
+    <p class="small" style="text-align:center">شخص يسحب الجهاز من السلك بدل الفيشة</p>
+    <div class="note info" id="n3i"></div>
+    <div class="note good" id="n3"><b>✔ أحسنت!</b> الخطأ: سحب السلك، فيتلف العازل وتنكشف الأسلاك. الصواب: أمسك الفيشة من رأسها البلاستيكي عند الفصل.</div>
+  </div>
+
+  <div class="scenebox" id="s4" style="margin-top:20px">
+    <svg class="scene" viewBox="0 0 400 240" role="img" aria-label="مصباح بسلك تالف مكشوف">
+      <rect width="400" height="240" fill="#fff3e0"/>
+      <rect x="40" y="200" width="320" height="20" fill="#bcaaa4"/>
+      <path d="M200 50 L200 110" stroke="#616161" stroke-width="6"/>
+      <path d="M170 110 L230 110 L215 60 L185 60 Z" fill="#fff59d" stroke="#f9a825" stroke-width="3"/>
+      <path d="M200 110 Q180 150 210 190 T220 200" stroke="#37474f" stroke-width="6" fill="none"/>
+      <g class="hot" data-wrong="1" id="cable">
+        <rect x="185" y="140" width="22" height="20" rx="4" fill="#ff7043"/>
+        <path d="M196 150 l8 -6 M196 152 l10 4" stroke="#b71c1c" stroke-width="3"/>
+        <rect x="200" y="142" width="14" height="14" fill="#d4a017"/>
+      </g>
+      <circle cx="310" cy="150" r="22" fill="#ffcc80"/>
+      <rect x="290" y="172" width="40" height="28" rx="10" fill="#1e88e5"/>
+      <path d="M300 200 L296 240 M320 200 L324 240" stroke="#37474f" stroke-width="8"/>
+      <path d="M298 160 L222 152" stroke="#ffcc80" stroke-width="7" stroke-linecap="round"/>
+      <path class="zap" d="M205 130 l6 -8 l-2 8 l8 -2"/>
+      <path class="zap" d="M240 130 l8 6 l-6 -2 l4 10"/>
+    </svg>
+    <p class="small" style="text-align:center">لمس سلك مكشوف بيد عارية أثناء تشغيل المصباح</p>
+    <div class="note info" id="n4i"></div>
+    <div class="note good" id="n4"><b>✔ أحسنت!</b> الخطأ: لمس السلك المكشوف (المتآكل) والمصباح يعمل. الصواب: افصل الجهاز، واستبدل السلك التالف بسلك سليم أو اطلب فنياً مختصاً.</div>
+  </div>
+
+  <div class="note info" id="scoreNote" style="display:block;margin-top:14px"></div>
+</section>
+
+<section class="panel" id="t5">
+  <h2>الاحتياطات الخمسة عشر</h2>
+  <p>علّم ما تطبّقه في بيتك:</p>
+  <div class="bar"><div id="bar"></div></div>
+  <p class="small" id="pct">0 / 15</p>
+  <div id="checks"></div>
+</section>
+
+<section class="panel" id="t6">
+  <h2>ماذا تفعل عند حدوث صدمة؟</h2>
+  <div class="rule"><b>1</b><span>افصل التيار من القاطع أو المفتاح الرئيسي فوراً.</span></div>
+  <div class="rule"><b>2</b><span><b>لا تلمس</b> المصاب بيد عارية إذا كان ما زال متصلاً بالتيار، وأبعد السلك بمادة جافة وعازلة.</span></div>
+  <div class="rule"><b>3</b><span>اتصل بالإسعاف فوراً (في مصر: 123).</span></div>
+  <div class="rule"><b>4</b><span>إذا توقف التنفس أو النبض، ابدأ الإنعاش القلبي الرئوي إذا كنت مدرباً عليه.</span></div>
+</section>
+
+<section class="panel" id="t7">
+  <h2>اختبر نفسك</h2>
+  <div id="quiz"></div>
+</section>
+
+<section class="panel" id="t8">
+  <h2>إجابات أسئلة الكتاب</h2>
+  <p class="small">اضغط على كل سؤال لترى الإجابة.</p>
+
+  <details><summary>س1 (صفحة 26): هل فرق الجهد 220 فولت داخل المنزل يؤدي إلى صدمة خطيرة؟</summary>
+    <p>يعتمد على مقاومة الجسم.</p>
+    <p>(أ) مقاومة الجسم المعزول عن الأرض 100000 أوم:</p>
+    <div class="formula">I = 220 / 100000 = 0.0022 A = 2.2 mA</div>
+    <p>هذه القيمة تسبب وخزاً خفيفاً فقط، فلا تُعد خطيرة.</p>
+    <p>(ب) إذا لم يلبس الشخص حذاءً عازلاً وانخفضت المقاومة إلى 1000 أوم:</p>
+    <div class="formula">I = 220 / 1000 = 0.22 A = 220 mA</div>
+    <p>وهذه أكبر من 60 mA، أي صدمة قاتلة. فالجهد 220 فولت <b>خطير</b> في ظروف مثل التبلل.</p>
+  </details>
+
+  <details><summary>س2 (صفحة 27): فاتورة جلاية 1.5 كيلوواط تعمل 5 ساعات يومياً لمدة أسبوع، والسعر 11 قرشاً للكيلوواط ساعة</summary>
+    <div class="formula">الطاقة = 1.5 × 5 × 7 = 52.5 kWh</div>
+    <div class="formula">الفاتورة = 52.5 × 11 = 577.5 قرشاً ≈ 5.78 جنيه</div>
+  </details>
+
+  <details><summary>س3 (صفحة 27): لماذا يعد عدم ملء الثلاجة وإبقاء فراغات بينها من وسائل ترشيد الاستهلاك؟</summary>
+    <p>المواد الممتلئة تحفظ البرودة وتبقيها ثابتة، فلا تتسرب البرودة بسرعة عند فتح الباب، ولا يعمل الكمبرسور طويلاً. أما الفراغات فتسمح للهواء البارد بالتسرب، فيعمل الكمبرسور أكثر ويستهلك كهرباء أكبر.</p>
+  </details>
+
+  <details><summary>س4 (صفحة 27): علل: اليدان المبلولتان والأرض الرطبة تساعدان على التكهرب</summary>
+    <p>لأن الماء موصل جيد، فيقلل مقاومة الجسم، فيزداد التيار المار فيه حسب قانون أوم.</p>
+  </details>
+
+  <details><summary>س5 (صفحة 27): علل: وصل أجهزة كثيرة بنفس المقبس يزيد احتمال حدوث حريق</summary>
+    <p>لأن الأسلاك تحمل تياراً أكبر من طاقتها، فترتفع حرارتها ويحترق عازلها.</p>
+  </details>
+
+  <details><summary>س6 (صفحة 27): علل: المصباح القديم (التنجستون) يستهلك طاقة أكبر</summary>
+    <p>لأنه يحوّل معظم الطاقة إلى حرارة وجزءاً صغيراً فقط إلى ضوء، بينما مصباح LED يحوّل نسبة أكبر إلى ضوء.</p>
+  </details>
+
+  <details><summary>هل يوجد محاذير أخرى؟ (صفحة 26)</summary>
+    <p>• عدم تحميل المقبس بعدد كبير من الأجهزة، كما في الشكل بالكتاب.</p>
+    <p>• عدم استخدام الأسلاك المكشوفة أو المهترئة.</p>
+    <p>• عدم سحب السلك من الفيشة بل من رأسها.</p>
+    <p>• عدم استخدام الأجهزة في أماكن مبللة.</p>
+    <p>• عدم استخدام جهاز بجهد يختلف عن المكتوب عليه.</p>
+  </details>
+
+  <details><summary>أسئلة الوحدة س1 (صفحة 28): الفرق بين التيار المباشر والمتردد</summary>
+    <table>
+      <tr><th>وجه المقارنة</th><th>المباشر (DC)</th><th>المتردد (AC)</th></tr>
+      <tr><td>المكتشف</td><td>فولتا (البطارية)</td><td>تسلا وويستنغهاوس</td></tr>
+      <tr><td>الاتجاه</td><td>ثابت في اتجاه واحد</td><td>يتغير دورياً</td></tr>
+      <tr><td>الفاعلية</td><td>مناسب للإلكترونيات والبطاريات</td><td>مناسب لنقل الطاقة لمسافات طويلة</td></tr>
+      <tr><td>الاستخدام</td><td>البطاريات والهواتف والألواح الشمسية</td><td>المنازل والمصانع وشبكات الكهرباء</td></tr>
+      <tr><td>الإيجابيات</td><td>ثبات الجهد</td><td>سهولة رفع الجهد وخفضه ونقله بكفاءة</td></tr>
+      <tr><td>السلبيات</td><td>يصعب نقله لمسافات طويلة</td><td>يحتاج محولات، وقد يكون أخطر</td></tr>
+    </table>
+  </details>
+
+  <details><summary>أسئلة الوحدة س2 (صفحة 28): مفهوم كفاءة الطاقة وكيف تُحسب</summary>
+    <p>كفاءة الطاقة تعني الحصول على الخدمة نفسها باستهلاك طاقة أقل.</p>
+    <div class="formula">الكفاءة = (الطاقة المفيدة ÷ الطاقة الكلية) × 100%</div>
+  </details>
+
+  <details><summary>أسئلة الوحدة س3 (صفحة 28): علل كلاً مما يأتي</summary>
+    <p><b>1. تنظيف البويلر من الترسبات كل عام:</b> لأن الترسبات تعزل الماء عن عنصر التسخين، فتقل الكفاءة ويزيد الاستهلاك.</p>
+    <p><b>2. إبعاد الثلاجة عن المصادر الحرارية:</b> لأن الحرارة المحيطة ترفع حرارتها، فيعمل الكمبرسور أكثر.</p>
+    <p><b>3. انتعال حذاء مطاطي سميك:</b> لأن المطاط عازل، فيرفع مقاومة الجسم ويقلل التيار المار فيه حسب قانون أوم.</p>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  تصميم: <b>الأستاذ فادي أبو الكباش</b> - عسقلان<br>
+  <b>EduTech</b>
+</footer>
+
+<script>
+/* ---------- Tabs ---------- */
+const tabs=[...document.querySelectorAll('.tab')];
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===t.dataset.tab));
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+
+/* ---------- Sound ---------- */
+let soundOn=true, ac=null;
+function toggleSound(){soundOn=!soundOn;document.getElementById('sndBtn').textContent='🔊 الصوت: '+(soundOn?'تشغيل':'إيقاف');}
+function beep(f,d,type,delay){
+  if(!soundOn)return;
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(delay||0);
+    o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(.15,t);
+    g.gain.exponentialRampToValueAtTime(.001,t+d);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
+  }catch(e){}
+}
+const sfx={
+  tick:()=>beep(320,.06,'square'),
+  ok:()=>{beep(660,.15,'sine');beep(880,.25,'sine',.15);},
+  buzz:()=>{beep(90,.5,'sawtooth');beep(70,.5,'sawtooth',.05);}
+};
+
+/* ---------- Tabs 4: scenes ---------- */
+const scenes=['s1','s2','s3','s4'];
+let found=0;
+scenes.forEach(id=>{
+  const box=document.getElementById(id);
+  const svg=box.querySelector('svg');
+  svg.addEventListener('click',e=>{
+    const hit=e.target.closest('[data-wrong]');
+    if(hit && !box.classList.contains('found')){
+      box.classList.add('found');
+      sfx.buzz();
+      svg.classList.add('shake');
+      setTimeout(()=>svg.classList.remove('shake'),450);
+      document.getElementById(id.replace('s','n')).classList.add('show');
+      document.getElementById(id.replace('s','n')+'i').classList.remove('show');
+      found++;
+      document.getElementById('scoreNote').textContent='وجدت '+found+' من '+scenes.length+' أخطاء';
+      if(found===scenes.length){sfx.ok();document.getElementById('scoreNote').textContent='🎉 ممتاز! اكتشفت جميع الأخطاء الأربعة';}
+    }else if(!hit){
+      sfx.tick();
+      svg.classList.remove('shake');void svg.offsetWidth;svg.classList.add('shake');
+      setTimeout(()=>svg.classList.remove('shake'),450);
+      const info=document.getElementById(id.replace('s','n')+'i');
+      info.textContent='فكّر مرة أخرى: ما الذي يسبب الخطر في هذا المشهد؟';
+      info.classList.add('show');
+    }
+  });
+  svg.querySelectorAll('[data-wrong]').forEach(h=>h.classList.add('hot'));
+});
+
+/* ---------- Tab 2 ---------- */
+const mAinp=document.getElementById('mA');
+function effectOf(mA){
+  if(mA<1) return {t:'أقل من 1 مللي أمبير: غالباً لا يُشعر به',c:'#2e7d32',r:null};
+  if(mA<5) return {t:'إحساس بوخز خفيف، غير خطير عادة',c:'#2e7d32',r:'r1'};
+  if(mA<20) return {t:'انقباض ثابت في العضلات، لا تستطيع ترك السلك',c:'#f9a825',r:'r2'};
+  if(mA<=60) return {t:'انقباض عضلي داخلي، قد يسبب الوفاة',c:'#ef6c00',r:'r3'};
+  return {t:'انقباض عضلي داخلي قاتل',c:'#d32f2f',r:'r4'};
+}
+function updateMA(){
+  const v=+mAinp.value,e=effectOf(v);
+  document.querySelectorAll('tr.hl').forEach(x=>x.classList.remove('hl'));
+  if(e.r)document.getElementById(e.r).classList.add('hl');
+  const out=document.getElementById('mAout');
+  out.style.borderColor=e.c;
+  out.textContent='التيار: '+v+' مللي أمبير ← '+e.t;
+}
+mAinp.addEventListener('input',updateMA);updateMA();
+
+/* ---------- Tab 3 ---------- */
+const Vinp=document.getElementById('V'),Rinp=document.getElementById('R');
+function updateCalc(){
+  const V=+Vinp.value||0,R=+Rinp.value;
+  document.getElementById('Rval').textContent=R.toLocaleString('en-US');
+  const mA=(V/R)*1000,e=effectOf(mA);
+  const out=document.getElementById('calcOut');
+  out.style.borderColor=e.c;
+  out.innerHTML='التيار = '+V+' ÷ '+R.toLocaleString('en-US')+' = '+mA.toFixed(2)+' مللي أمبير<br>'+e.t;
+}
+Vinp.addEventListener('input',updateCalc);Rinp.addEventListener('input',updateCalc);updateCalc();
+
+/* ---------- Tab 5 ---------- */
+const items=[
+'افصل المفاتيح والمخارج الكهربائية عند الحاجة، وتأكد من تثبيتها جيداً',
+'غطِّ الأسلاك المكشوفة والوصلات بعازل، ولا تجعلها تمر أسفل الأثاث أو تحت السجاد',
+'لا تفصل الخط الأرضي من الفيشة لأي سبب',
+'تأكد من وجود مفتاح التسريب الأرضي داخل اللوحة',
+'لا تحمّل الأسلاك والوصلات أكثر من طاقتها',
+'لا تلمس جهازاً ذا أسلاك كهربائية مكشوفة',
+'لا تلمس الأجهزة الكهربائية الموصولة بالكهرباء ويداك مبللتان',
+'لا تشغّل عدداً كبيراً من الأجهزة من مصدر واحد',
+'لا تقم بإصلاح أو تركيب أي جهاز كهربائي بنفسك، واستدع شخصاً مؤهلاً',
+'لا تشغّل الأجهزة وأنت واقف على أرض رطبة أو إذا كنت مبتلاً بالماء',
+'لا تستعمل أسلاك الأجهزة الكهربائية التالفة',
+'لا تُدخل أي مواد داخل الأجهزة أو المقابس الكهربائية',
+'ابعد الأسلاك والأجهزة الكهربائية عن المصادر الحرارية',
+'أطفئ جميع الأجهزة بعد الانتهاء منها وابعدها عن متناول الأطفال',
+'لا تقترب من الشبكات أو المحطات الكهربائية خارج المنزل أو الأماكن التي تحمل إشارة خطر'
+];
+const checksDiv=document.getElementById('checks');
+const state=new Array(items.length).fill(false);
+items.forEach((txt,i)=>{
+  const l=document.createElement('label');l.className='check';
+  const cb=document.createElement('input');cb.type='checkbox';
+  const s=document.createElement('span');s.textContent=(i+1)+'. '+txt;
+  l.append(cb,s);
+  cb.addEventListener('change',()=>{
+    state[i]=cb.checked;
+    l.classList.toggle('done',cb.checked);
+    const n=state.filter(Boolean).length;
+    document.getElementById('bar').style.width=(n/items.length*100)+'%';
+    document.getElementById('pct').textContent=n+' / '+items.length+(n===items.length?' - ممتاز! منزلك أكثر أماناً':'');
+    if(cb.checked)sfx.tick();
+    if(n===items.length)sfx.ok();
+  });
+  checksDiv.appendChild(l);
+});
+
+/* ---------- Tab 7 ---------- */
+const questions=[
+{q:'ما الذي يحدد شدة الصدمة الكهربائية؟',o:['قيمة التيار المار في الجسم','لون الجلد','طول الشخص'],a:0,e:'شدة الصدمة تعتمد على قيمة التيار المار في الجسم.'},
+{q:'عند تبلل اليدين بالماء، ماذا يحدث لمقاومة الجسم؟',o:['تزداد','تقل','لا تتغير'],a:1,e:'الماء موصل جيد، فتقل المقاومة ويزداد التيار.'},
+{q:'ماذا يحدث لمقاومة الجسم عند لبس حذاء مطاطي؟',o:['تزداد','تقل','تبقى صفراً'],a:0,e:'المطاط عازل، فيرفع مقاومة الجسم ويقلل التيار المار فيه.'}
+];
+const quiz=document.getElementById('quiz');
+questions.forEach((Q,qi)=>{
+  const wrap=document.createElement('div');
+  wrap.innerHTML='<h3>'+(qi+1)+'. '+Q.q+'</h3>';
+  const fb=document.createElement('div');fb.className='feedback';
+  Q.o.forEach((opt,oi)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=opt;
+    b.onclick=()=>{
+      wrap.querySelectorAll('button').forEach(x=>x.disabled=true);
+      if(oi===Q.a){b.classList.add('right');fb.textContent='✔ إجابة صحيحة. '+Q.e;fb.style.color='#2e7d32';sfx.ok();}
+      else{b.classList.add('wrong');wrap.querySelectorAll('button')[Q.a].classList.add('right');fb.textContent='✘ الإجابة الصحيحة: '+Q.o[Q.a]+'. '+Q.e;fb.style.color='#d32f2f';sfx.buzz();}
+    };
+    wrap.appendChild(b);
+  });
+  wrap.appendChild(fb);quiz.appendChild(wrap);
+});
+</script>
+</body>
+</html>
