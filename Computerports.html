@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منافذ جهاز الحاسوب - الصف السادس</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap">
+<meta name="claude:search" content="درس تفاعلي باللغة العربية للصف السادس عن منافذ جهاز الحاسوب بشكلها الحقيقي، يتضمن شرح كل منفذ ووظيفته قديماً وحديثاً، ونشاطاً يسحب فيه الطالب الأجهزة ويوصلها بالمنافذ الصحيحة في صندوق الحاسوب مع تصحيح فوري وشرح الدور، وتصنيفاً وأسئلة. تصميم الأستاذ فادي أبو الكباش، عسقلان EduTech.">
+<style>
+:root{--ink:#1a2238;--teal:#00897b;--coral:#ff5252;--sun:#ffd600;--violet:#5e35b1;--bg:#fdf6ec;--card:#fff;--muted:#66707f;--plate:#2f3542}
+*{box-sizing:border-box}
+body{margin:0;font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px}
+h2{font-size:1.4rem;margin:0 0 8px;color:var(--ink)}
+h3{margin:0 0 6px;font-size:1.05rem}
+p{margin:6px 0}
+button{font:inherit;cursor:pointer;border:none;border-radius:14px;padding:9px 14px;background:var(--teal);color:#fff;transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button.ghost{background:#fff;color:var(--ink);border:2px solid #e6dccb}
+.speak{background:var(--sun);color:var(--ink);padding:4px 10px;font-size:.9rem;margin-inline-start:6px}
+.hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;text-align:center;padding:32px 16px 24px;border-radius:0 0 32px 32px}
+.hero h1{font-size:2rem;margin:0;font-weight:900}
+.hero p{margin:4px 0 10px;opacity:.85}
+.hero .blob{position:absolute;border-radius:50%;opacity:.25;animation:drift 8s ease-in-out infinite}
+.blob.a{width:140px;height:140px;background:var(--coral);top:-40px;left:-30px}
+.blob.b{width:110px;height:110px;background:var(--sun);bottom:-30px;right:-20px;animation-delay:2s}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-12px)}}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);padding:10px 0 6px;margin-top:-10px}
+.tabbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:860px;margin:0 auto;padding:0 16px}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:#fff;color:var(--ink);border:2px solid #e6dccb;border-radius:16px;padding:9px 12px;font-size:.93rem;white-space:nowrap;font-weight:700}
+.tab.active{background:var(--coral);color:#fff;border-color:transparent}
+.panel{display:none}
+.panel.active{display:block;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(26,34,56,.07);margin:10px 0}
+.pitem{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 8px 18px rgba(26,34,56,.07);margin:10px 0;cursor:pointer}
+.pitem .fn{display:none;margin-top:8px}
+.pitem.open .fn{display:block;animation:rise .4s}
+.tag{font-size:.75rem;background:#ffe0dc;color:#b71c1c;border-radius:10px;padding:2px 8px;font-weight:700}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.box{background:#fbf7ef;border-radius:16px;padding:10px;text-align:center;border:2px dashed #e6dccb}
+.box.now{border:2px solid var(--teal);background:#e9f7f5}
+.box small{display:block;color:var(--muted)}
+.box b{display:block;margin-bottom:4px}
+.box svg{width:110px;height:auto}
+/* back panel */
+.plate{background:var(--plate);border-radius:20px;padding:22px 14px 16px;position:relative;box-shadow:inset 0 0 0 4px #434b5c, 0 10px 24px rgba(0,0,0,.2)}
+.plate::before,.plate::after{content:"";position:absolute;top:8px;width:10px;height:10px;border-radius:50%;background:radial-gradient(#9aa3b5,#4a5263)}
+.plate::before{right:10px}.plate::after{left:10px}
+.plate .lbl{color:#c9d1e0;text-align:center;font-size:.85rem;margin-bottom:10px}
+.ports{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.slot{background:#1b1f27;border-radius:12px;padding:8px 6px;width:104px;text-align:center;color:#e8ecf4;font-size:.75rem;border:2px solid transparent;transition:border-color .2s,box-shadow .2s;position:relative;cursor:pointer}
+.slot svg{width:64px;height:auto;display:block;margin:0 auto 4px}
+.slot.hot{border-color:var(--sun)}
+.slot.ok{border-color:var(--teal);box-shadow:0 0 16px rgba(0,137,123,.8)}
+.slot.bad{animation:shake .4s;border-color:var(--coral)}
+.slot .plugged{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;border-radius:10px;padding:0 6px;font-size:.7rem}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.dev{background:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 14px rgba(0,0,0,.12);text-align:center;font-weight:700;touch-action:none;user-select:none;cursor:grab;min-width:96px;border:2px solid transparent}
+.dev .e{font-size:1.9rem;display:block}
+.dev.sel{border-color:var(--coral)}
+.dev.placed{opacity:.35;pointer-events:none;filter:grayscale(1)}
+.ghost-dev{position:fixed;pointer-events:none;transform:translate(-50%,-50%) scale(1.1);background:#fff;border-radius:16px;padding:8px 12px;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:200;font-weight:700;white-space:nowrap}
+.banner{min-height:48px;border-radius:16px;padding:10px 14px;margin-top:14px;text-align:center;font-weight:700;background:#fff;border:2px solid #e6dccb}
+.banner.good{background:#e0f5f1;border-color:var(--teal);color:#00574d;animation:rise .4s}
+.banner.bad{background:#ffe8e6;border-color:var(--coral);color:#b71c1c;animation:shake .4s}
+.score{text-align:center;font-weight:900;color:var(--violet);margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border-radius:14px;padding:10px;margin:6px 0}
+.row .opts{display:flex;gap:6px;flex-wrap:wrap}
+.row .opts button{background:#fff;color:var(--ink);border:2px solid #e6dccb;padding:6px 10px;font-size:.88rem}
+.row .opts button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row .opts button.right{background:#e0f5f1;border-color:var(--teal);color:#00574d}
+.row .opts button.wrong{background:#ffe8e6;border-color:var(--coral);color:#b71c1c}
+.q{margin-bottom:12px}
+.qopts{display:grid;gap:8px;margin-top:6px}
+.qopts button{background:#fff;color:var(--ink);border:2px solid #e6dccb;text-align:right}
+.qopts button.right{background:#e0f5f1;border-color:var(--teal)}
+.qopts button.wrong{background:#ffe8e6;border-color:var(--coral)}
+.final{font-size:1.2rem;text-align:center;font-weight:900;color:var(--violet)}
+.note{background:var(--sun);color:var(--ink);padding:12px;border-radius:16px;margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:22px 16px 36px}
+footer strong{color:var(--ink)}
+.confetti{position:fixed;top:-20px;font-size:1.4rem;animation:fall 2.5s linear forwards;pointer-events:none;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="blob a"></span><span class="blob b"></span>
+  <h1>منافذ جهاز الحاسوب</h1>
+  <p>الدرس الثاني · الصف السادس</p>
+  <button class="ghost" id="soundBtn" onclick="toggleSound()">🔊 الصوت: تشغيل</button>
+</header>
+
+<div class="tabs"><nav class="tabbar">
+  <button class="tab active" onclick="showTab(0)">١ · المنافذ</button>
+  <button class="tab" onclick="showTab(1)">٢ · وصّل الأجهزة</button>
+  <button class="tab" onclick="showTab(2)">٣ · التصنيف</button>
+  <button class="tab" onclick="showTab(3)">٤ · أسئلة الدرس</button>
+</nav></div>
+
+<main class="wrap">
+
+<section class="panel active" id="p0">
+  <h2>المنافذ بشكلها الحقيقي <button class="speak" onclick="speak('اضغط على كل منفذ لتعرف دوره، وانظر إلى شكله قديماً وحديثاً')">🔈</button></h2>
+  <p>المنفذ هو المكان الذي نوصل فيه الأجهزة بالحاسوب. اضغط على المنفذ لتعرف دوره:</p>
+  <div id="portList"></div>
+  <div class="nav"><span></span><button onclick="showTab(1)">وصّل الأجهزة ←</button></div>
+</section>
+
+<section class="panel" id="p1">
+  <h2>وصّل الأجهزة بمنافذها <button class="speak" onclick="speak('اسحب كل جهاز وأفلته على المنفذ المناسب له في خلف الحاسوب')">🔈</button></h2>
+  <div class="card" style="background:transparent;box-shadow:none;padding:0">
+    <div class="plate">
+      <div class="lbl">خلف صندوق الحاسوب</div>
+      <div class="ports" id="ports"></div>
+    </div>
+    <div class="tray" id="tray"></div>
+    <div class="banner" id="banner">اسحب الجهاز وأفلته على المنفذ الصحيح، أو اضغط الجهاز ثم اضغط المنفذ</div>
+    <p class="score" id="connScore"></p>
+  </div>
+  <div class="nav"><button class="ghost" onclick="showTab(0)">→ السابق</button><button onclick="showTab(2)">التالي ←</button></div>
+</section>
+
+<section class="panel" id="p2">
+  <h2>التصنيف: إدخال أم إخراج؟ <button class="speak" onclick="speak('صنّف كل منفذ أو وحدة إلى إدخال أو إخراج أو إدخال وإخراج')">🔈</button></h2>
+  <div class="card"><h3>المنافذ</h3><div id="clsPorts"></div></div>
+  <div class="card"><h3>الوحدات</h3><div id="clsUnits"></div></div>
+  <div class="nav"><button class="ghost" onclick="showTab(1)">→ السابق</button><button onclick="checkCls()">تحقق من إجابتي ✓</button></div>
+  <p class="final" id="clsScore"></p>
+  <div class="note">💡 <strong>هل تعلم؟</strong> منفذ USB 3.0 أزرق اللون وأسرع في نقل البيانات من USB 2.0.</div>
+</section>
+
+<section class="panel" id="p3">
+  <h2>أسئلة الدرس <button class="speak" onclick="speak('هيا نجيب عن أسئلة الدرس')">🔈</button></h2>
+  <div class="card" id="quiz"></div>
+  <p class="final" id="finalScore"></p>
+  <div class="nav"><button class="ghost" onclick="showTab(2)">→ السابق</button><span></span></div>
+</section>
+
+</main>
+
+<footer>
+  <p>تصميم <strong>الأستاذ فادي أبو الكباش</strong></p>
+  <p><strong>عسقلان EduTech</strong></p>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+let soundOn = true, ac = null;
+function ctx(){ if(!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); return ac; }
+function tone(f, d=0.15, type='sine', vol=0.15, when=0){
+  if(!soundOn) return;
+  const a = ctx(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + when;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + 0.05);
+}
+const sfx = {
+  click: () => tone(700, 0.07),
+  ok: () => { tone(523, 0.12); tone(784, 0.2, 'sine', 0.15, 0.1); },
+  bad: () => tone(170, 0.3, 'sawtooth', 0.08),
+  plug: () => { tone(300, 0.08, 'square', 0.08); tone(950, 0.14, 'square', 0.08, 0.08); },
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.25, 'triangle', 0.15, i * 0.12)),
+  swish: () => tone(900, 0.12, 'triangle', 0.08)
+};
+function speak(text){
+  if(!soundOn || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'ar-SA'; u.rate = 0.95;
+  speechSynthesis.speak(u);
+}
+function toggleSound(){
+  soundOn = !soundOn;
+  $('#soundBtn').textContent = soundOn ? '🔊 الصوت: تشغيل' : '🔇 الصوت: إيقاف';
+  if(!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+}
+function confetti(){
+  const icons = ['🎉','⭐','🔌','🎊','✨'];
+  for(let i = 0; i < 30; i++){
+    const e = document.createElement('span'); e.className = 'confetti';
+    e.textContent = icons[i % icons.length]; e.style.left = Math.random() * 100 + 'vw';
+    e.style.animationDelay = Math.random() * 0.6 + 's';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 3500);
+  }
+}
+function showTab(i){
+  document.querySelectorAll('.panel').forEach((p, k) => p.classList.toggle('active', k === i));
+  document.querySelectorAll('.tab').forEach((t, k) => t.classList.toggle('active', k === i));
+  sfx.swish(); window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// realistic port drawings (viewBox 0 0 60 36)
+const SVG = {
+  usb: `<rect x="4" y="6" width="52" height="24" rx="3" fill="#cfd8dc"/><rect x="11" y="11" width="38" height="14" fill="#1b1f27"/><rect x="13" y="13" width="34" height="3" fill="#1e88e5"/>`,
+  ps2kb: `<circle cx="30" cy="18" r="16" fill="#e0e0e0"/><circle cx="30" cy="18" r="13" fill="#7e57c2"/><circle cx="30" cy="18" r="9" fill="#2b2b2b"/><circle cx="26" cy="16" r="1.4" fill="#ddd"/><circle cx="34" cy="16" r="1.4" fill="#ddd"/><circle cx="30" cy="21" r="1.4" fill="#ddd"/>`,
+  ps2m: `<circle cx="30" cy="18" r="16" fill="#e0e0e0"/><circle cx="30" cy="18" r="13" fill="#43a047"/><circle cx="30" cy="18" r="9" fill="#2b2b2b"/><circle cx="26" cy="16" r="1.4" fill="#ddd"/><circle cx="34" cy="16" r="1.4" fill="#ddd"/><circle cx="30" cy="21" r="1.4" fill="#ddd"/>`,
+  par: `<path d="M3 8 H57 L51 28 H9 Z" fill="#b0bec5"/><path d="M9 12 H51 M9 20 H51" stroke="#263238" stroke-width="1.6" stroke-dasharray="2 1.6"/>`,
+  vga: `<path d="M4 6 H56 L50 30 H10 Z" fill="#1565c0"/>` + [14,22].map(y => [16,23,30,37,44].map(x => `<circle cx="${x}" cy="${y}" r="1.7" fill="#e3f2fd"/>`).join('')).join(''),
+  hdmi: `<path d="M4 9 H56 L52 27 H8 Z" fill="#cfd8dc"/><path d="M11 12 H49 L46 24 H14 Z" fill="#263238"/>`,
+  eth: `<rect x="6" y="4" width="48" height="28" rx="2" fill="#b0bec5"/><rect x="14" y="9" width="32" height="18" fill="#263238"/><rect x="22" y="13" width="16" height="8" fill="#546e7a"/>`,
+  spk: `<circle cx="30" cy="18" r="15" fill="#263238"/><circle cx="30" cy="18" r="10" fill="#43a047"/><circle cx="30" cy="18" r="4" fill="#1b5e20"/>`,
+  mic: `<circle cx="30" cy="18" r="15" fill="#263238"/><circle cx="30" cy="18" r="10" fill="#ec407a"/><circle cx="30" cy="18" r="4" fill="#880e4f"/>`
+};
+const svg = id => `<svg viewBox="0 0 60 36">${SVG[id]}</svg>`;
+
+// ports (name, role, old/now notes)
+const ports = [
+  {id:'usb', name:'منفذ USB', role:'منفذ USB يربط الفأرة ولوحة المفاتيح والفلاش والطابعة الحديثة، وهو الأشهر اليوم.', old:'لم يكن موجوداً؛ كانت كل أداة تحتاج منفذاً خاصاً', now:'USB 3.0 أزرق وأسرع'},
+  {id:'ps2kb', name:'منفذ PS/2 البنفسجي', role:'المنفذ البنفسجي يربط لوحة المفاتيح في الأجهزة القديمة.', old:'كان شائعاً للوحة المفاتيح', now:'حل محله USB'},
+  {id:'ps2m', name:'منفذ PS/2 الأخضر', role:'المنفذ الأخضر يربط الفأرة في الأجهزة القديمة.', old:'كان شائعاً للفأرة', now:'حل محله USB'},
+  {id:'par', name:'المنفذ المتوازي', role:'المنفذ المتوازي كان يربط الطابعة في الحواسيب القديمة.', old:'منفذ الطابعة القديم', now:'حل محله USB'},
+  {id:'vga', name:'منفذ VGA', role:'منفذ VGA ينقل إشارة الفيديو إلى الشاشة القديمة، وهو أزرق بثلاثة صفوف من الثقوب.', old:'الشاشات القديمة', now:'ما زال موجوداً في بعض الأجهزة'},
+  {id:'hdmi', name:'منفذ HDMI', role:'منفذ HDMI ينقل الصورة والصوت معاً إلى الشاشة الحديثة والتلفاز.', old:'لم يكن موجوداً', now:'الأحدث والأشهر في الشاشات'},
+  {id:'eth', name:'منفذ الشبكة (Ethernet)', role:'منفذ الشبكة يربط الحاسوب بالإنترنت والشبكات المحلية عبر كابل.', old:'كابل RJ-45', now:'ما زال يُستخدم للاتصال السلكي'},
+  {id:'spk', name:'منفذ السماعات (أخضر)', role:'المنفذ الأخضر يخرج الصوت من الحاسوب إلى السماعات.', old:'نفس الشكل تقريباً', now:'نفس الشكل تقريباً'},
+  {id:'mic', name:'منفذ الميكروفون (وردي)', role:'المنفذ الوردي يدخل الصوت من الميكروفون إلى الحاسوب.', old:'نفس الشكل تقريباً', now:'نفس الشكل تقريباً'}
+];
+$('#portList').innerHTML = ports.map((p, i) => `
+  <div class="pitem" onclick="togglePort(this,${i})">
+    <h3>${p.name} <span class="tag">اضغط</span></h3>
+    <div class="fn">
+      <p>${p.role}</p>
+      <div class="cmp">
+        <div class="box"><b>قديماً</b>${svg(p.id)}<small>${p.old}</small></div>
+        <div class="box now"><b>حديثاً</b>${svg(p.id)}<small>${p.now}</small></div>
+      </div>
+    </div>
+  </div>`).join('');
+function togglePort(el, i){ el.classList.toggle('open'); sfx.click(); speak(ports[i].role); }
+
+// devices (drag them onto the matching port)
+const devices = [
+  {n:'لوحة مفاتيح', i:'⌨️', acc:['usb','ps2kb'], role:'لوحة المفاتيح أداة إدخال، تكتب بها الحروف والأرقام.'},
+  {n:'فأرة', i:'🖱️', acc:['usb','ps2m'], role:'الفأرة أداة إدخال، تحرك بها المؤشر وتختار بها.'},
+  {n:'فلاش', i:'💾', acc:['usb'], role:'الفلاش وحدة تخزين، تنقل بها الملفات بين الأجهزة.'},
+  {n:'طابعة', i:'🖨️', acc:['usb','par'], role:'الطابعة أداة إخراج، تطبع بها المعلومات على الورق.'},
+  {n:'سماعة', i:'🔊', acc:['spk'], role:'السماعة أداة إخراج، تخرج بها الصوت.'},
+  {n:'ميكروفون', i:'🎙️', acc:['mic'], role:'الميكروفون أداة إدخال، يلتقط بها الصوت.'},
+  {n:'شاشة قديمة', i:'🖥️', acc:['vga'], role:'الشاشة أداة إخراج، تعرض بها الصورة والنتائج.'},
+  {n:'شاشة حديثة', i:'📺', acc:['hdmi'], role:'الشاشة الحديثة أداة إخراج، تعرض الصورة والصوت من منفذ HDMI.'},
+  {n:'كابل شبكة', i:'🌐', acc:['eth'], role:'كابل الشبكة يوصل الحاسوب بالإنترنت.'}
+];
+const placed = new Set();
+let selDev = null, drag = null;
+$('#ports').innerHTML = ports.map(p => `
+  <div class="slot" data-port="${p.id}" onclick="tapPort('${p.id}')">
+    ${svg(p.id)}${p.name.replace(/ \(.*\)/,'')}
+  </div>`).join('');
+$('#tray').innerHTML = devices.map((d, i) => `
+  <div class="dev" id="d${i}" data-dev="${i}"><span class="e">${d.i}</span>${d.n}</div>`).join('');
+
+document.querySelectorAll('.dev').forEach(el => el.addEventListener('pointerdown', e => {
+  const i = +el.dataset.dev;
+  if(placed.has(i)) return;
+  drag = {i, x0:e.clientX, y0:e.clientY, moved:false, el: document.createElement('div')};
+  drag.el.className = 'ghost-dev';
+  drag.el.innerHTML = devices[i].i + ' ' + devices[i].n;
+  document.body.appendChild(drag.el);
+  drag.el.style.left = e.clientX + 'px'; drag.el.style.top = e.clientY + 'px';
+  el.setPointerCapture(e.pointerId);
+}));
+document.addEventListener('pointermove', e => {
+  if(!drag) return;
+  drag.el.style.left = e.clientX + 'px'; drag.el.style.top = e.clientY + 'px';
+  if(Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) drag.moved = true;
+  document.querySelectorAll('.slot').forEach(s => s.classList.remove('hot'));
+  const s = slotAt(e.clientX, e.clientY); if(s) s.classList.add('hot');
+});
+document.addEventListener('pointerup', e => {
+  if(!drag) return;
+  const d = drag; d.el.remove(); drag = null;
+  document.querySelectorAll('.slot').forEach(s => s.classList.remove('hot'));
+  if(!d.moved){ selectDevice(d.i); return; }
+  const s = slotAt(e.clientX, e.clientY);
+  if(s) tryConnect(d.i, s.dataset.port);
+  else { selDev = null; setBanner('لم تفلت الجهاز على أي منفذ، حاول مرة أخرى', ''); }
+});
+function slotAt(x, y){ const el = document.elementFromPoint(x, y); return el && el.closest('.slot'); }
+function selectDevice(i){
+  if(placed.has(i)) return;
+  selDev = i;
+  document.querySelectorAll('.dev').forEach(el => el.classList.toggle('sel', +el.dataset.dev === i));
+  sfx.click(); setBanner('الآن اضغط على المنفذ المناسب لـ' + devices[i].n, '');
+}
+function tapPort(pid){
+  const s = document.querySelector(`.slot[data-port="${pid}"]`);
+  if(selDev === null){ const p = ports.find(x => x.id === pid); sfx.click(); speak(p.role); return; }
+  tryConnect(selDev, pid);
+}
+function setBanner(text, cls){
+  const b = $('#banner'); b.textContent = text; b.className = 'banner ' + cls;
+}
+let correctCount = 0;
+function tryConnect(i, pid){
+  const d = devices[i], p = ports.find(x => x.id === pid);
+  const s = document.querySelector(`.slot[data-port="${pid}"]`);
+  selDev = null; document.querySelectorAll('.dev').forEach(el => el.classList.remove('sel'));
+  if(d.acc.includes(pid)){
+    placed.add(i); correctCount++;
+    const tag = document.createElement('div'); tag.className = 'plugged'; tag.textContent = d.n;
+    s.appendChild(tag); s.classList.add('ok');
+    $('#d' + i).classList.add('placed');
+    sfx.plug(); setTimeout(sfx.ok, 250);
+    setBanner('✅ صح! ' + d.n + ' في مكانه الصحيح. ' + d.role + ' ' + p.role, 'good');
+    speak('صح. ' + d.role + ' ' + p.role);
+    $('#connScore').textContent = `وصّلت ${correctCount} من ${devices.length} أجهزة`;
+    if(correctCount === devices.length){ sfx.win(); confetti(); speak('ممتاز! وصّلت كل الأجهزة بمنافذها الصحيحة'); }
+  } else {
+    s.classList.add('bad'); setTimeout(() => s.classList.remove('bad'), 450);
+    sfx.bad();
+    setBanner('❌ غلط! ' + d.n + ' لا يُوصل بـ' + p.name + '. جرّب منفذاً آخر.', 'bad');
+    speak('غلط. هذا الجهاز لا يُوصل بهذا المنفذ');
+  }
+}
+
+// classification
+const typeMap = {in:'إدخال', out:'إخراج', both:'إدخال وإخراج'};
+const pTypes = {usb:'both', ps2kb:'in', ps2m:'in', par:'out', vga:'out', hdmi:'out', eth:'both', spk:'out', mic:'in'};
+const unitItems = [
+  {n:'شاشة لمس', t:'both'}, {n:'الميكروفون', t:'in'}, {n:'عصا التحكم بالألعاب', t:'in'},
+  {n:'الطابعة', t:'out'}, {n:'السماعات', t:'out'}, {n:'الماسح الضوئي', t:'in'}
+];
+const pOpts = ['إدخال','إخراج','إدخال وإخراج'];
+const sel = {};
+const rowHTML = (key, label) => `<div class="row" id="r_${key}"><b>${label}</b><div class="opts">` +
+  pOpts.map(o => `<button onclick="pickCls('${key}','${o}',this)">${o}</button>`).join('') + `</div></div>`;
+$('#clsPorts').innerHTML = ports.map(p => rowHTML('p_' + p.id, p.name.replace(/ \(.*\)/,''))).join('');
+$('#clsUnits').innerHTML = unitItems.map((u, i) => rowHTML('u_' + i, u.n)).join('');
+function pickCls(key, val, btn){
+  sel[key] = val; sfx.click();
+  btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+function checkCls(){
+  let right = 0; const total = ports.length + unitItems.length;
+  ports.forEach(p => { if(mark('p_' + p.id, typeMap[pTypes[p.id]])) right++; });
+  unitItems.forEach((u, i) => { if(mark('u_' + i, typeMap[u.t])) right++; });
+  $('#clsScore').textContent = `نتيجتك: ${right} من ${total}`;
+  if(right === total){ sfx.win(); confetti(); speak('ممتاز! صنّفت كل شيء بشكل صحيح'); }
+  else { sfx.bad(); speak(`نتيجتك ${right} من ${total}. راجع التصنيف`); }
+}
+function mark(key, correct){
+  const row = $('#r_' + key), ok = sel[key] === correct;
+  row.querySelectorAll('button').forEach(b => {
+    b.classList.remove('sel');
+    if(b.textContent === correct) b.classList.add('right');
+    else if(b.textContent === sel[key]) b.classList.add('wrong');
+  });
+  return ok;
+}
+
+// quiz
+const questions = [
+  {q:'أي منفذ يُستخدم لربط الفأرة الحديثة؟', o:['USB','VGA','الميكروفون'], a:0},
+  {q:'ما لون منفذ USB 3.0؟', o:['أخضر','أزرق','وردي'], a:1},
+  {q:'أي منفذ ينقل الصورة والصوت معاً؟', o:['HDMI','PS/2','منفذ الشبكة'], a:0},
+  {q:'أي منفذ يُستخدم للاتصال بالإنترنت والشبكات؟', o:['منفذ الشبكة (Ethernet)','منفذ السماعات','VGA'], a:0}
+];
+let score = 0, answered = 0;
+$('#quiz').innerHTML = questions.map((x, qi) =>
+  `<div class="q"><strong>${qi + 1}- ${x.q}</strong><div class="qopts">` +
+  x.o.map((o, oi) => `<button onclick="answer(this,${qi},${oi})">${o}</button>`).join('') + `</div></div>`).join('') +
+  `<div class="note">💬 <strong>للنقاش:</strong> ما الفرق بين USB 2.0 و USB 3.0؟</div>`;
+function answer(btn, qi, oi){
+  const g = btn.parentElement; if(g.dataset.done) return; g.dataset.done = 1; answered++;
+  if(questions[qi].a === oi){ score++; btn.classList.add('right'); sfx.ok(); }
+  else { btn.classList.add('wrong'); sfx.bad(); g.children[questions[qi].a].classList.add('right'); }
+  if(answered === questions.length){
+    $('#finalScore').textContent = `نتيجتك: ${score} من ${questions.length}`;
+    if(score === questions.length){ sfx.win(); confetti(); speak('ممتاز! أجبت عن جميع الأسئلة بشكل صحيح'); }
+    else speak(`نتيجتك ${score} من ${questions.length}. راجع الدرس وحاول مرة أخرى`);
+  }
+}
+</script>
+</body>
+</html>
