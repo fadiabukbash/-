@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الحاسوب في حياتنا - الصف الخامس</title>
+<meta name="claude:search" content="درس تفاعلي باللغة العربية للصف الخامس بعنوان الحاسوب في حياتنا، مقسم إلى تبويبات متجاورة تشرح البرنامج والخوارزمية وتتضمن نشاط وصل وتجربة أوعية الماء ونقاشاً وأسئلة مع أصوات وحركات. تصميم الأستاذ فادي أبو الكباش، عسقلان EduTech.">
+<style>
+:root{--blue:#1e88e5;--green:#43a047;--orange:#fb8c00;--purple:#8e24aa;--bg:#f2f7ff;--ink:#1d2a3a;--card:#ffffff;--muted:#5d6b7c}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:820px;margin:0 auto;padding:12px 16px}
+h1,h2,h3{margin:0 0 8px}
+h2{font-size:1.4rem;color:var(--blue)}
+p{margin:6px 0}
+button{font:inherit;cursor:pointer;border:none;border-radius:12px;padding:10px 16px;background:var(--blue);color:#fff;transition:transform .15s,background .2s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button.ghost{background:#e3ecfb;color:var(--ink)}
+.speak{background:var(--orange);padding:6px 12px;font-size:.9rem;margin-inline-start:8px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1e88e5,#43a047);color:#fff;text-align:center;padding:36px 16px 28px;border-radius:0 0 28px 28px}
+.hero h1{font-size:2rem}
+.hero .lesson{opacity:.9;margin:0}
+.float{position:absolute;font-size:1.8rem;opacity:.35;animation:float 6s ease-in-out infinite}
+.float:nth-child(1){top:12%;left:8%}
+.float:nth-child(2){top:20%;right:10%;animation-delay:1s}
+.float:nth-child(3){bottom:14%;left:18%;animation-delay:2s}
+.float:nth-child(4){bottom:18%;right:14%;animation-delay:3s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(12deg)}}
+.hero .pc{font-size:3.5rem;display:inline-block;animation:bounce 2.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.toolbar{display:flex;justify-content:center;gap:10px;margin-top:10px}
+/* tabs */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);padding:12px 0 8px;margin-top:-10px}
+.tabbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:820px;margin:0 auto;padding:0 16px}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:#fff;color:var(--ink);border:2px solid #cfdcf2;border-radius:14px;padding:10px 12px;font-size:.95rem;white-space:nowrap;box-shadow:0 3px 8px rgba(30,60,120,.06)}
+.tab .num{display:inline-block;background:#e3ecfb;color:var(--blue);border-radius:50%;width:24px;height:24px;line-height:24px;text-align:center;font-size:.8rem;margin-inline-end:6px}
+.tab.active{background:linear-gradient(135deg,#1e88e5,#43a047);color:#fff;border-color:transparent}
+.tab.active .num{background:#fff;color:var(--blue)}
+.panel{display:none}
+.panel.active{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 6px 18px rgba(30,60,120,.08);margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.tile{background:var(--card);border-radius:18px;padding:16px 10px;text-align:center;box-shadow:0 6px 18px rgba(30,60,120,.08);cursor:pointer;transition:transform .2s}
+.tile:hover{transform:translateY(-6px) scale(1.03)}
+.tile .ic{font-size:2.2rem;display:block;animation:pulse 2.5s infinite}
+.tile:nth-child(2n) .ic{animation-delay:.4s}
+.tile:nth-child(3n) .ic{animation-delay:.8s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.tile p{margin:6px 0 0;font-weight:bold}
+.tile small{display:none;color:var(--muted)}
+.tile.open small{display:block}
+/* matching */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match button{background:#fff;color:var(--ink);border:2px solid #cfdcf2;border-radius:12px;padding:12px;font-size:1rem}
+.match button.sel{border-color:var(--orange);background:#fff4e5}
+.match button.done{background:#e6f6e8;border-color:var(--green);color:#1b5e20;cursor:default;transform:none}
+.match button.wrong{animation:shake .4s;border-color:#e53935}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.score{font-weight:bold;color:var(--green)}
+/* jugs */
+.jugs{display:flex;justify-content:center;align-items:flex-end;gap:40px;height:230px;margin:14px 0}
+.jug{position:relative;width:110px;border:4px solid #3a6ea5;border-top:none;border-radius:0 0 22px 22px;height:200px;background:#fff;overflow:hidden}
+.jug .water{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(#64b5f6,#1565c0);transition:height .7s ease;height:0}
+.jug .label{position:absolute;top:-30px;width:100%;text-align:center;font-weight:bold}
+.jug .lv{position:absolute;top:50%;width:100%;text-align:center;color:#fff;font-weight:bold;text-shadow:0 1px 3px #0008;z-index:2}
+.jug.big{height:200px}
+.jug.small{height:120px;width:90px;align-self:flex-end}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.msg{text-align:center;min-height:2em;font-weight:bold;margin-top:8px}
+.msg.ok{color:var(--green);animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+/* quiz */
+.q{margin-bottom:14px}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opts button{background:#fff;color:var(--ink);border:2px solid #cfdcf2;text-align:right}
+.opts button.right{background:#e6f6e8;border-color:var(--green)}
+.opts button.wrong{background:#fdecea;border-color:#e53935}
+.final{font-size:1.3rem;text-align:center;font-weight:bold;color:var(--purple);margin-top:12px}
+.note{background:#fff8e1;border-inline-start:6px solid var(--orange);padding:12px;border-radius:12px;margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+footer{text-align:center;color:var(--muted);padding:24px 16px 40px;font-size:.95rem}
+footer strong{color:var(--blue)}
+.confetti{position:fixed;top:-20px;font-size:1.4rem;animation:fall 2.5s linear forwards;pointer-events:none;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="float">💻</span><span class="float">📀</span><span class="float">🖱️</span><span class="float">⌨️</span>
+  <div class="pc">🖥️</div>
+  <h1>الحاسوب في حياتنا</h1>
+  <p class="lesson">الدرس الثاني · الصف الخامس</p>
+  <div class="toolbar">
+    <button class="ghost" id="soundBtn" onclick="toggleSound()">🔊 الصوت: تشغيل</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <nav class="tabbar" id="tabbar">
+    <button class="tab active" data-i="0" onclick="showTab(0)"><span class="num">1</span>الحاسوب في حياتنا</button>
+    <button class="tab" data-i="1" onclick="showTab(1)"><span class="num">2</span>البرنامج</button>
+    <button class="tab" data-i="2" onclick="showTab(2)"><span class="num">3</span>الخوارزمية</button>
+    <button class="tab" data-i="3" onclick="showTab(3)"><span class="num">4</span>للنقاش</button>
+    <button class="tab" data-i="4" onclick="showTab(4)"><span class="num">5</span>أسئلة الدرس</button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+<section class="panel active" id="p0">
+  <h2>الحاسوب في حياتنا <button class="speak" onclick="speak('الحاسوب أصبح جزءاً مهماً في شتى مجالات الحياة، ولا يمكن الاستغناء عنه في حل كثير من المشكلات')">🔈</button></h2>
+  <p>أصبح الحاسوب جزءاً مهماً في شتى مجالات الحياة. اضغط على كل بطاقة لتعرف دوره:</p>
+  <div class="grid">
+    <div class="tile" onclick="openTile(this,'يُستخدم في الدراسة والبحث وإعداد التقارير والعروض.')"><span class="ic">🏫</span><p>التعليم</p><small>يُستخدم في الدراسة والبحث وإعداد التقارير والعروض.</small></div>
+    <div class="tile" onclick="openTile(this,'يساعد الأطباء في حفظ السجلات ومتابعة المرضى.')"><span class="ic">🏥</span><p>الصحة</p><small>يساعد الأطباء في حفظ السجلات ومتابعة المرضى.</small></div>
+    <div class="tile" onclick="openTile(this,'يُنجز المعاملات المالية والحسابات بسرعة ودقة.')"><span class="ic">🏦</span><p>البنوك</p><small>يُنجز المعاملات المالية والحسابات بسرعة ودقة.</small></div>
+    <div class="tile" onclick="openTile(this,'يُستخدم لعرض المنتجات وإدارة المبيعات.')"><span class="ic">🛒</span><p>التجارة</p><small>يُستخدم لعرض المنتجات وإدارة المبيعات.</small></div>
+    <div class="tile" onclick="openTile(this,'يُستخدم لتصميم الصور والرسوم ومعالجتها.')"><span class="ic">🎨</span><p>التصميم</p><small>يُستخدم لتصميم الصور والرسوم ومعالجتها.</small></div>
+    <div class="tile" onclick="openTile(this,'يُستخدم للترفيه، وأهمه أن نستخدمه بتوازن ومسؤولية.')"><span class="ic">🎮</span><p>الترفيه</p><small>يُستخدم للترفيه، وأهمه أن نستخدمه بتوازن ومسؤولية.</small></div>
+  </div>
+  <div class="nav"><span></span><button onclick="showTab(1)">التالي ←</button></div>
+</section>
+
+<section class="panel" id="p1">
+  <h2>البرنامج <button class="speak" onclick="speak('البرنامج عبارة عن مجموعة من التعليمات والأوامر المتسلسلة التي يكتبها المبرمج لتنفيذ مهمة معينة')">🔈</button></h2>
+  <div class="card">
+    <p><strong>البرنامج:</strong> عبارة عن مجموعة من التعليمات والأوامر المتسلسلة التي يكتبها المبرمج لتنفيذ مهمة معينة.</p>
+  </div>
+  <div class="card">
+    <h3>🎯 نشاط الوصل: صل كل برنامج بعمله</h3>
+    <p>اضغط على البرنامج ثم على العمل المناسب له.</p>
+    <div class="match" id="matchBox"></div>
+    <p class="score" id="matchScore"></p>
+  </div>
+  <div class="nav"><button class="ghost" onclick="showTab(0)">→ السابق</button><button onclick="showTab(2)">التالي ←</button></div>
+</section>
+
+<section class="panel" id="p2">
+  <h2>الخوارزمية <button class="speak" onclick="speak('الخوارزمية هي مجموعة الخطوات المتسلسلة والمرتبة، وهي أولى مراحل إعداد البرنامج')">🔈</button></h2>
+  <div class="card">
+    <p><strong>الخوارزمية:</strong> مجموعة الخطوات المتسلسلة والمرتبة التي يقوم بها المبرمج لإعداد البرنامج، وهي أولى مراحله. وقد سُميت نسبةً إلى العالم المسلم أبي جعفر محمد الخوارزمي.</p>
+  </div>
+  <div class="card">
+    <h3>🧪 تجربة في المختبر: الوعاءان</h3>
+    <p>لدينا وعاءان: الأول سعته <strong>5 لتر</strong> والثاني سعته <strong>3 لتر</strong>. كيف نحصل على <strong>4 لتر</strong> في الوعاء الكبير دون زيادة أو نقصان؟ جرّب بنفسك!</p>
+    <div class="jugs">
+      <div class="jug small"><div class="water" id="wSmall"></div><div class="lv" id="tSmall">0</div><div class="label">3 لتر</div></div>
+      <div class="jug big"><div class="water" id="wBig"></div><div class="lv" id="tBig">0</div><div class="label">5 لتر</div></div>
+    </div>
+    <div class="controls">
+      <button onclick="act('fillBig')">ملء الكبير</button>
+      <button onclick="act('fillSmall')">ملء الصغير</button>
+      <button class="ghost" onclick="act('emptyBig')">إفراغ الكبير</button>
+      <button class="ghost" onclick="act('emptySmall')">إفراغ الصغير</button>
+      <button onclick="act('bigToSmall')">نقل من الكبير إلى الصغير</button>
+      <button onclick="act('smallToBig')">نقل من الصغير إلى الكبير</button>
+      <button class="ghost" onclick="resetJugs()">🔄 ابدأ من جديد</button>
+    </div>
+    <p class="msg" id="jugMsg"></p>
+    <p style="text-align:center;color:var(--muted)">عدد الخطوات: <span id="moves">0</span></p>
+  </div>
+  <div class="nav"><button class="ghost" onclick="showTab(1)">→ السابق</button><button onclick="showTab(3)">التالي ←</button></div>
+</section>
+
+<section class="panel" id="p3">
+  <h2>للنقاش <button class="speak" onclick="speak('ناقش مع زملائك ومعلمك التصرفات الآتية')">🔈</button></h2>
+  <p>اضغط على كل تصرف لتقرأ ملاحظة المناقشة:</p>
+  <div id="discuss"></div>
+  <div class="note">💡 <strong>هل تعلم؟</strong> في ظل الثورة التكنولوجية هناك العديد من الدول التي قامت بسن قوانين للحفاظ على السرية والخصوصية للأفراد، ومعاقبة المخالفين.</div>
+  <div class="nav"><button class="ghost" onclick="showTab(2)">→ السابق</button><button onclick="showTab(4)">التالي ←</button></div>
+</section>
+
+<section class="panel" id="p4">
+  <h2>أسئلة الدرس <button class="speak" onclick="speak('هيا نجيب عن أسئلة الدرس')">🔈</button></h2>
+  <div class="card" id="quiz"></div>
+  <p class="final" id="finalScore"></p>
+  <div class="nav"><button class="ghost" onclick="showTab(3)">→ السابق</button><span></span></div>
+</section>
+
+</main>
+
+<footer>
+  <p>تصميم <strong>الأستاذ فادي أبو الكباش</strong></p>
+  <p><strong>عسقلان EduTech</strong></p>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+let soundOn = true, ac = null;
+
+function ctx(){ if(!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); return ac; }
+function tone(f, d=0.15, type='sine', vol=0.15, when=0){
+  if(!soundOn) return;
+  const a = ctx(), o = a.createOscillator(), g = a.createGain();
+  const t = a.currentTime + when;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(a.destination);
+  o.start(t); o.stop(t + d + 0.05);
+}
+const sfx = {
+  click: () => tone(660, 0.08),
+  ok: () => { tone(523, 0.12); tone(784, 0.2, 'sine', 0.15, 0.1); },
+  bad: () => tone(180, 0.3, 'sawtooth', 0.08),
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.25, 'triangle', 0.15, i * 0.12)),
+  swish: () => tone(900, 0.12, 'triangle', 0.08),
+  pour: () => {
+    if(!soundOn) return;
+    const a = ctx(), b = a.createBuffer(1, a.sampleRate * 0.4, a.sampleRate), d = b.getChannelData(0);
+    for(let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) * 0.3;
+    const s = a.createBufferSource(), f = a.createBiquadFilter();
+    s.buffer = b; f.type = 'bandpass'; f.frequency.value = 1200;
+    s.connect(f).connect(a.destination); s.start();
+  }
+};
+function speak(text){
+  if(!soundOn || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA'; u.rate = 0.95;
+  speechSynthesis.speak(u);
+}
+function toggleSound(){
+  soundOn = !soundOn;
+  $('#soundBtn').textContent = soundOn ? '🔊 الصوت: تشغيل' : '🔇 الصوت: إيقاف';
+  if(!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+}
+function confetti(){
+  const icons = ['🎉','⭐','💻','🎊','✨'];
+  for(let i = 0; i < 30; i++){
+    const e = document.createElement('span');
+    e.className = 'confetti';
+    e.textContent = icons[i % icons.length];
+    e.style.left = Math.random() * 100 + 'vw';
+    e.style.animationDelay = Math.random() * 0.6 + 's';
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 3500);
+  }
+}
+
+// tabs
+function showTab(i){
+  document.querySelectorAll('.panel').forEach((p, k) => p.classList.toggle('active', k === i));
+  document.querySelectorAll('.tab').forEach((t, k) => {
+    t.classList.toggle('active', k === i);
+    if(k === i) t.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  });
+  sfx.swish();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// tiles
+function openTile(el, text){
+  el.classList.toggle('open');
+  sfx.click();
+  speak(text);
+}
+
+// matching game
+const pairs = [
+  {p: 'الرسام (Paint)', w: 'رسم علم فلسطين'},
+  {p: 'معالج النصوص (Word)', w: 'كتابة رسالة'},
+  {p: 'المستكشف (Explorer)', w: 'عرض الملفات والمجلدات'},
+  {p: 'الحاسبة (Calculator)', w: 'إيجاد حاصل ضرب عددين'}
+];
+let selP = null, selW = null, matched = 0;
+function buildMatch(){
+  const box = $('#matchBox');
+  const left = pairs.map(x => x.p);
+  const right = pairs.map(x => x.w).sort(() => Math.random() - .5);
+  box.innerHTML = '';
+  left.forEach(t => { const b = document.createElement('button'); b.textContent = t; b.dataset.k = 'p'; b.dataset.v = t; b.onclick = pick; box.appendChild(b); });
+  right.forEach(t => { const b = document.createElement('button'); b.textContent = t; b.dataset.k = 'w'; b.dataset.v = t; b.onclick = pick; box.appendChild(b); });
+}
+function pick(e){
+  const b = e.currentTarget;
+  if(b.classList.contains('done')) return;
+  sfx.click();
+  if(b.dataset.k === 'p'){
+    document.querySelectorAll('#matchBox [data-k=p]').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel'); selP = b;
+  } else {
+    document.querySelectorAll('#matchBox [data-k=w]').forEach(x => x.classList.remove('sel'));
+    b.classList.add('sel'); selW = b;
+  }
+  if(selP && selW){
+    const ok = pairs.some(x => x.p === selP.dataset.v && x.w === selW.dataset.v);
+    if(ok){
+      [selP, selW].forEach(x => { x.classList.remove('sel'); x.classList.add('done'); });
+      sfx.ok(); matched++;
+      $('#matchScore').textContent = `أحسنت! وصلت ${matched} من ${pairs.length}`;
+      if(matched === pairs.length){ sfx.win(); confetti(); speak('أحسنت، لقد وصلت جميع البرامج بأعمالها'); }
+    } else {
+      sfx.bad();
+      [selP, selW].forEach(x => { x.classList.add('wrong'); setTimeout(() => x.classList.remove('wrong','sel'), 450); });
+    }
+    selP = selW = null;
+  }
+}
+
+// jugs (5L and 3L)
+const CAP = {big: 5, small: 3};
+let J = {big: 0, small: 0}, moves = 0, won = false;
+function renderJugs(){
+  $('#wBig').style.height = (J.big / CAP.big * 100) + '%';
+  $('#wSmall').style.height = (J.small / CAP.small * 100) + '%';
+  $('#tBig').textContent = J.big + ' لتر';
+  $('#tSmall').textContent = J.small + ' لتر';
+  $('#moves').textContent = moves;
+}
+function act(a){
+  if(won) return;
+  const before = JSON.stringify(J);
+  let t;
+  if(a === 'fillBig') J.big = CAP.big;
+  if(a === 'fillSmall') J.small = CAP.small;
+  if(a === 'emptyBig') J.big = 0;
+  if(a === 'emptySmall') J.small = 0;
+  if(a === 'bigToSmall'){ t = Math.min(J.big, CAP.small - J.small); J.big -= t; J.small += t; }
+  if(a === 'smallToBig'){ t = Math.min(J.small, CAP.big - J.big); J.small -= t; J.big += t; }
+  if(JSON.stringify(J) !== before){ moves++; sfx.pour(); }
+  renderJugs();
+  if(J.big === 4){
+    won = true;
+    $('#jugMsg').textContent = `🎉 أحسنت! حصلنا على 4 لتر في ${moves} خطوات`;
+    $('#jugMsg').className = 'msg ok';
+    sfx.win(); confetti();
+    speak('أحسنت! حصلنا على أربعة لتر في الوعاء الكبير');
+  } else {
+    $('#jugMsg').textContent = '';
+    $('#jugMsg').className = 'msg';
+  }
+}
+function resetJugs(){ J = {big:0, small:0}; moves = 0; won = false; $('#jugMsg').textContent=''; renderJugs(); sfx.click(); }
+
+// discussion
+const discuss = [
+  {t: 'أ- استخدام الحاسوب للترفيه والألعاب فقط', n: 'الحاسوب أداة للتعلم والإبداع أيضاً، والاقتصار على الترفيه يُضيّع فرصاً مفيدة كثيرة.'},
+  {t: 'ب- محاولة الوصول إلى معلومات الآخرين بدون إذن', n: 'هذا انتهاك لخصوصية الآخرين، وقد يعاقب عليه القانون.'},
+  {t: 'ج- إنتاج برامج لإلحاق الضرر بأجهزة الآخرين', n: 'هذا تصرف ضار وغير مقبول، ويُعد من الجرائم الإلكترونية.'},
+  {t: 'د- حذف ملفات لا تعرفها أو لا تخصك', n: 'قد يؤدي ذلك إلى تعطيل الجهاز أو ضياع أعمال مهمة لغيرك.'},
+  {t: 'هـ- اختيار اسمك أو رقم هاتفك ككلمة سر', n: 'هذه الكلمة سهلة التخمين؛ اختر كلمة سر قوية ومختلفة ولا تشاركها مع أحد.'}
+];
+$('#discuss').innerHTML = discuss.map((d, i) =>
+  `<div class="card" style="cursor:pointer;margin:8px 0" onclick="showNote(this,${i})"><strong>${d.t}</strong><div class="dn" style="display:none;margin-top:8px;color:var(--muted)">${d.n}</div></div>`
+).join('');
+function showNote(el, i){
+  const n = el.querySelector('.dn');
+  const open = n.style.display === 'none';
+  n.style.display = open ? 'block' : 'none';
+  if(open){ sfx.ok(); speak(discuss[i].n); } else sfx.click();
+}
+
+// quiz
+const questions = [
+  {q: 'ما المقصود بالبرنامج؟', o: ['مجموعة من التعليمات والأوامر المتسلسلة', 'جهاز يُستخدم للطباعة فقط', 'وعاء لحفظ الماء'], a: 0},
+  {q: 'ما البرنامج المناسب لرسم علم فلسطين؟', o: ['الحاسبة', 'الرسام (Paint)', 'المستكشف'], a: 1},
+  {q: 'نسبةً إلى من سُميت الخوارزمية؟', o: ['أبي جعفر محمد الخوارزمي', 'ابن سينا', 'الكندي'], a: 0}
+];
+let score = 0, answered = 0;
+$('#quiz').innerHTML = questions.map((x, qi) =>
+  `<div class="q"><strong>${qi + 1}- ${x.q}</strong><div class="opts">` +
+  x.o.map((o, oi) => `<button onclick="answer(this,${qi},${oi})">${o}</button>`).join('') +
+  `</div></div>`
+).join('');
+function answer(btn, qi, oi){
+  const group = btn.parentElement;
+  if(group.dataset.done) return;
+  group.dataset.done = 1;
+  answered++;
+  if(questions[qi].a === oi){ score++; btn.classList.add('right'); sfx.ok(); }
+  else {
+    btn.classList.add('wrong'); sfx.bad();
+    group.children[questions[qi].a].classList.add('right');
+  }
+  if(answered === questions.length){
+    $('#finalScore').textContent = `نتيجتك: ${score} من ${questions.length}`;
+    if(score === questions.length){ sfx.win(); confetti(); speak('ممتاز! أجبت عن جميع الأسئلة بشكل صحيح'); }
+    else speak(`نتيجتك ${score} من ${questions.length}. راجع الدرس وحاول مرة أخرى`);
+  }
+}
+
+buildMatch();
+renderJugs();
+</script>
+</body>
+</html>
