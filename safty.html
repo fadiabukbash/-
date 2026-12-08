@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>السلامة في الكهرباء المنزلية - الصف السابع</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap">
+<meta name="claude:search" content="درس تفاعلي باللغة العربية للصف السابع عن السلامة في الكهرباء المنزلية والصدمة الكهربائية، يشرح كيف تحدث الصدمة وأثر شدة التيار، ويتضمن محاكاة لتغير شدة التيار بتغير مقاومة الجسم، ونشاطاً للحكم على تصرفات خاطئة وصحيحة بالصور مع الشرح والتصحيح، بأصوات وحركات. تصميم الأستاذ فادي أبو الكباش، عسقلان EduTech.">
+<style>
+:root{--ink:#1c1f3a;--indigo:#3949ab;--amber:#ffab00;--danger:#e53935;--safe:#2e7d32;--bg:#fff9f0;--card:#fff;--muted:#6b6f8a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tajawal,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px}
+h2{font-size:1.5rem;margin:0 0 8px;font-weight:900}
+h3{margin:0 0 6px;font-size:1.1rem;font-weight:700}
+p{margin:6px 0}
+button{font:inherit;cursor:pointer;border:none;border-radius:14px;padding:9px 16px;background:var(--indigo);color:#fff;font-weight:700;transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button.ghost{background:#fff;color:var(--ink);border:2px solid #e8e3f5}
+.speak{background:var(--amber);color:var(--ink);padding:4px 10px;font-size:.9rem;margin-inline-start:6px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1c1f3a,#3949ab);color:#fff;text-align:center;padding:34px 16px 26px;border-radius:0 0 32px 32px}
+.hero h1{font-size:2.1rem;margin:0;font-weight:900}
+.hero p{margin:4px 0 10px;opacity:.85}
+.bolt{font-size:3rem;display:inline-block;animation:flash 1.6s infinite}
+@keyframes flash{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.15)}}
+.spark{position:absolute;font-size:1.5rem;opacity:.5;animation:float 5s ease-in-out infinite}
+.spark:nth-child(1){top:14%;left:8%}.spark:nth-child(2){top:20%;right:10%;animation-delay:1s}.spark:nth-child(3){bottom:14%;left:20%;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);padding:10px 0 6px;margin-top:-10px}
+.tabbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:860px;margin:0 auto;padding:0 16px}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:#fff;color:var(--ink);border:2px solid #e8e3f5;border-radius:16px;padding:9px 12px;font-size:1rem;white-space:nowrap;font-weight:700}
+.tab.active{background:var(--amber);color:var(--ink);border-color:transparent}
+.panel{display:none}
+.panel.active{display:block;animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(28,31,58,.08);margin:10px 0}
+.chain{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;font-size:2.2rem;margin:10px 0}
+.chain span{animation:pulse 1.4s infinite}
+.chain span:nth-child(2){animation-delay:.3s}.chain span:nth-child(3){animation-delay:.6s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.arrow{font-size:1.4rem;color:var(--amber);font-weight:900}
+.steps{display:grid;gap:8px;margin-top:8px}
+.step{background:#f5f3ff;border-radius:14px;padding:10px 12px;cursor:pointer;border-inline-start:6px solid var(--indigo)}
+.step small{display:none;color:var(--muted)}
+.step.open small{display:block;animation:rise .4s}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.98rem}
+th,td{padding:8px;border-bottom:1px solid #eee;text-align:center}
+th{background:var(--indigo);color:#fff}
+tr.active td{background:#fff3cd;font-weight:700}
+/* simulator */
+.body{position:relative;text-align:center;padding:14px;border-radius:20px;background:#eef0ff}
+.fig{font-size:4.2rem;display:inline-block;transition:filter .4s}
+.fig.hot{animation:shake .25s infinite}
+.zap{font-size:2rem;position:absolute;opacity:0;transition:opacity .2s}
+.zap.on{opacity:1;animation:flash .3s infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+input[type=range]{width:100%;accent-color:var(--indigo);margin:10px 0}
+.reading{font-size:1.3rem;font-weight:900;margin-top:6px}
+.effect{min-height:3em;border-radius:14px;padding:10px;text-align:center;font-weight:700;margin-top:8px;background:#e8f5e9;color:var(--safe)}
+.effect.warn{background:#fff3e0;color:#e65100}
+.effect.deadly{background:#ffebee;color:var(--danger);animation:shake .4s}
+.formula{background:var(--ink);color:#fff;border-radius:14px;padding:10px;text-align:center;font-weight:700;margin-top:8px}
+/* scenarios */
+.scene{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 8px 20px rgba(28,31,58,.08);margin:12px 0;transition:transform .2s}
+.scene .pic{font-size:3rem;text-align:center;background:#f5f3ff;border-radius:16px;padding:10px;letter-spacing:6px}
+.scene.shake{animation:shake .4s}
+.scene.good{box-shadow:0 0 0 3px var(--safe),0 8px 20px rgba(46,125,50,.2)}
+.scene.bad{box-shadow:0 0 0 3px var(--danger),0 8px 20px rgba(229,57,53,.2)}
+.judge{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.judge button{flex:1;padding:12px}
+.judge .yes{background:var(--safe)}
+.judge .no{background:var(--danger)}
+.judge button:disabled{opacity:.5;cursor:default;transform:none}
+.reason{display:none;margin-top:10px;padding:12px;border-radius:14px;background:#f5f3ff}
+.reason.show{display:block;animation:rise .4s}
+.score{text-align:center;font-weight:900;color:var(--indigo);font-size:1.2rem;margin:10px 0}
+.rule{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:12px;margin:8px 0;box-shadow:0 4px 12px rgba(28,31,58,.06);cursor:pointer}
+.rule .ic{font-size:1.8rem;min-width:40px;text-align:center}
+.rule.ticked{background:#e8f5e9}
+.note{background:var(--amber);color:var(--ink);padding:12px;border-radius:16px;margin-top:10px;font-weight:700}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+footer{text-align:center;color:var(--muted);padding:22px 16px 36px}
+footer strong{color:var(--ink)}
+.confetti{position:fixed;top:-20px;font-size:1.4rem;animation:fall 2.5s linear forwards;pointer-events:none;z-index:99}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="spark">⚡</span><span class="spark">💡</span><span class="spark">🔌</span>
+  <div class="bolt">⚡</div>
+  <h1>السلامة في الكهرباء المنزلية</h1>
+  <p>الصف السابع · Home Electric Safety</p>
+  <button class="ghost" id="soundBtn" onclick="toggleSound()">🔊 الصوت: تشغيل</button>
+</header>
+
+<div class="tabs"><nav class="tabbar">
+  <button class="tab active" onclick="showTab(0)">١ · الصدمة الكهربائية</button>
+  <button class="tab" onclick="showTab(1)">٢ · احكم على التصرف</button>
+  <button class="tab" onclick="showTab(2)">٣ · نصائح الوقاية</button>
+</nav></div>
+
+<main class="wrap">
+
+<section class="panel active" id="p0">
+  <h2>ما هي الصدمة الكهربائية؟ <button class="speak" onclick="speak('الصدمة الكهربائية هي مرور التيار الكهربائي خلال جسم الإنسان، نتيجة ملامسته لمصدر فرق جهد كهربائي')">🔈</button></h2>
+  <div class="card">
+    <p>الصدمة الكهربائية هي مرور التيار الكهربائي خلال جسم الإنسان نتيجة ملامسته لمصدر فرق جهد كهربائي. اضغط على كل خطوة لتعرف كيف تحدث:</p>
+    <div class="chain"><span>🖐️</span><span class="arrow">←</span><span>⚡</span><span class="arrow">←</span><span>🧍</span></div>
+    <div class="steps">
+      <div class="step" onclick="this.classList.toggle('open');sfx.click();speak('يلامس الإنسان سلكاً مكشوفاً أو جهازاً معيباً، فيكون جسمه كأحد الأسلاك الموصلة في الدارة')"><b>١. الملامسة</b> يلامس الإنسان سلكاً مكشوفاً أو جهازاً معيباً.<small>فيصبح جسمه كأحد الأسلاك الموصلة في الدارة، فيمر به التيار.</small></div>
+      <div class="step" onclick="this.classList.toggle('open');sfx.click();speak('شدة التيار تعتمد على فرق الجهد ومقاومة جسم الإنسان، فكلما قلت المقاومة زادت الشدة')"><b>٢. شدة التيار</b> تعتمد على فرق الجهد ومقاومة الجسم.<small>كلما قلّت المقاومة (مثل جسم مبلل) زادت شدة التيار وخطره.</small></div>
+      <div class="step" onclick="this.classList.toggle('open');sfx.click();speak('معظم الحوادث الكهربائية تنتج عن الإهمال أو الاستهتار أو الجهل')"><b>٣. السبب</b> معظم الحوادث الكهربائية تنتج عن الإهمال أو الاستهتار أو الجهل.<small>وهذه الأسباب يمكن تجنبها بالحذر والالتزام بتعليمات السلامة.</small></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🧪 محاكاة: كيف تتغير شدة التيار في جسمك؟</h3>
+    <p>فرق الجهد في المنزل 220 فولت. حرّك المؤشر لتغيير مقاومة الجسم وشاهد ما يحدث:</p>
+    <div class="body">
+      <div class="zap" id="zap">⚡</div>
+      <div class="fig" id="fig">🧍</div>
+      <input type="range" id="res" min="1000" max="100000" step="1000" value="100000" oninput="sim()">
+      <div>المقاومة: <b id="resVal">100000</b> أوم</div>
+      <div class="reading">شدة التيار: <span id="ampVal">0.0022</span> أمبير <small id="mAVal">(2.2 ملي أمبير)</small></div>
+      <div class="effect" id="effect"></div>
+    </div>
+    <div class="formula">شدة التيار = فرق الجهد ÷ المقاومة &nbsp;&nbsp; ت = ف / م</div>
+    <p style="color:var(--muted);font-size:.95rem">الجسم الجاف مقاومته كبيرة (نحو 100000 أوم)، أما المبلل فتقل مقاومته إلى نحو 1000 أوم.</p>
+    <table>
+      <tr><th>شدة التيار (ملي أمبير)</th><th>التأثير الفسيولوجي</th></tr>
+      <tr data-min="0" data-max="1.99"><td>أقل من 2</td><td>إحساس بوخز خفيف</td></tr>
+      <tr data-min="5" data-max="10"><td>5 – 10</td><td>انقباض ثابت في العضلات، لا تستطيع الإفلات</td></tr>
+      <tr data-min="20" data-max="50"><td>20 – 50</td><td>انقباض عضلي داخلي، قد يقتل</td></tr>
+      <tr data-min="60" data-max="99999"><td>أكثر من 60</td><td>انقباض عضلي داخلي، قاتل</td></tr>
+    </table>
+  </div>
+  <div class="nav"><span></span><button onclick="showTab(1)">احكم على التصرف ←</button></div>
+</section>
+
+<section class="panel" id="p1">
+  <h2>احكم على التصرف <button class="speak" onclick="speak('انظر إلى كل صورة، ثم قرر هل التصرف صحيح أم خاطئ، ثم اقرأ السبب والتصرف الصحيح')">🔈</button></h2>
+  <p>انظر إلى الصورة، ثم اختر هل التصرف <b>صحيح</b> أم <b>خاطئ</b>، وستعرف السبب والتصرف الصحيح.</p>
+  <div class="score" id="scScore">النتيجة: 0 من 8</div>
+  <div id="scenes"></div>
+  <div class="nav"><button class="ghost" onclick="showTab(0)">→ السابق</button><button onclick="showTab(2)">نصائح الوقاية ←</button></div>
+</section>
+
+<section class="panel" id="p2">
+  <h2>نصائح الوقاية <button class="speak" onclick="speak('اضغط على كل قاعدة لتعلّمها، وعلّم القاعدة كمقروءة')">🔈</button></h2>
+  <p>اضغط على كل قاعدة لتعلّمها:</p>
+  <div id="rules"></div>
+  <div class="note">💡 <strong>تذكّر:</strong> الكهرباء لا تُرى، فالحذر قبل الملامسة هو أفضل حماية.</div>
+  <div class="nav"><button class="ghost" onclick="showTab(1)">→ السابق</button><span></span></div>
+</section>
+
+</main>
+
+<footer>
+  <p>تصميم <strong>الأستاذ فادي أبو الكباش</strong></p>
+  <p><strong>عسقلان EduTech</strong></p>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+let soundOn = true, ac = null;
+function ctx(){ if(!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); return ac; }
+function tone(f, d=0.15, type='sine', vol=0.15, when=0){
+  if(!soundOn) return;
+  const a = ctx(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + when;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + 0.05);
+}
+const sfx = {
+  click: () => tone(700, 0.07),
+  ok: () => { tone(523, 0.12); tone(784, 0.2, 'sine', 0.15, 0.1); },
+  bad: () => tone(170, 0.3, 'sawtooth', 0.08),
+  buzz: (secs=0.8) => {
+    if(!soundOn) return;
+    const a = ctx(), o = a.createOscillator(), g = a.createGain(), lfo = a.createOscillator(), lg = a.createGain();
+    o.type = 'sawtooth'; o.frequency.value = 110;
+    lfo.frequency.value = 25; lg.gain.value = 0.05;
+    lfo.connect(lg); lg.connect(g.gain);
+    g.gain.value = 0.05;
+    o.connect(g).connect(a.destination);
+    o.start(); lfo.start(); o.stop(a.currentTime + secs); lfo.stop(a.currentTime + secs);
+  },
+  pop: () => { tone(1200, 0.05, 'square', 0.1); tone(300, 0.15, 'triangle', 0.12, 0.05); },
+  win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.25, 'triangle', 0.15, i * 0.12)),
+  swish: () => tone(900, 0.12, 'triangle', 0.08)
+};
+function speak(text){
+  if(!soundOn || !('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'ar-SA'; u.rate = 0.95;
+  speechSynthesis.speak(u);
+}
+function toggleSound(){
+  soundOn = !soundOn;
+  $('#soundBtn').textContent = soundOn ? '🔊 الصوت: تشغيل' : '🔇 الصوت: إيقاف';
+  if(!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+}
+function confetti(){
+  const icons = ['🎉','⭐','⚡','🎊','✨'];
+  for(let i = 0; i < 30; i++){
+    const e = document.createElement('span'); e.className = 'confetti';
+    e.textContent = icons[i % icons.length]; e.style.left = Math.random() * 100 + 'vw';
+    e.style.animationDelay = Math.random() * 0.6 + 's';
+    document.body.appendChild(e); setTimeout(() => e.remove(), 3500);
+  }
+}
+function showTab(i){
+  document.querySelectorAll('.panel').forEach((p, k) => p.classList.toggle('active', k === i));
+  document.querySelectorAll('.tab').forEach((t, k) => t.classList.toggle('active', k === i));
+  sfx.swish(); window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// simulator: I = V / R (V = 220)
+function sim(){
+  const R = +$('#res').value, I = 220 / R, mA = I * 1000;
+  $('#resVal').textContent = R;
+  $('#ampVal').textContent = I.toFixed(4);
+  $('#mAVal').textContent = '(' + mA.toFixed(1) + ' ملي أمبير)';
+  let txt, cls = '', fig = '🧍', zap = false, label;
+  if(mA < 2){ txt = 'إحساس بوخز خفيف فقط'; label = 'light'; }
+  else if(mA < 5){ txt = 'تبدأ الوخزة بالتحول إلى إحساس أقوى'; cls = 'warn'; label = 'warn'; }
+  else if(mA <= 10){ txt = 'انقباض ثابت في العضلات، لا تستطيع الإفلات!'; cls = 'warn'; zap = true; label = 'warn'; }
+  else if(mA < 60){ txt = 'انقباض عضلي داخلي، خطر شديد وقد يقتل'; cls = 'deadly'; zap = true; label = 'deadly'; }
+  else { txt = 'تيار قاتل!'; cls = 'deadly'; zap = true; label = 'deadly'; }
+  $('#effect').textContent = txt;
+  $('#effect').className = 'effect ' + cls;
+  $('#fig').classList.toggle('hot', zap);
+  $('#zap').classList.toggle('on', zap);
+  document.querySelectorAll('tr[data-min]').forEach(r => {
+    const a = +r.dataset.min, b = +r.dataset.max;
+    r.classList.toggle('active', mA >= a && mA <= b);
+  });
+  if(label === 'light') sfx.click(); else if(label === 'warn') sfx.bad(); else sfx.buzz(0.4);
+}
+sim();
+
+// scenarios
+const scenes = [
+  {pic:'💧🧑🍳', t:'تشغيل جهاز كهربائي بيد مبللة', ok:false, why:'الماء موصل جيد للكهرباء، والجسم المبلل مقاومته قليلة فيمر فيه تيار شديد.', fix:'جفف يديك جيداً قبل لمس أي جهاز أو مفتاح كهربائي.'},
+  {pic:'🔌✋🔌', t:'سحب القابس من السلك بدل الرأس', ok:false, why:'سحب السلك قد يقطعه أو يكشف أسلاكه الداخلية فتحدث صدمة أو قصر.', fix:'امسك القابس نفسه بيد جافة واسحبه بهدوء.'},
+  {pic:'🧽🔌🧹', t:'فصل الجهاز قبل تنظيفه', ok:true, why:'فصل الجهاز عن الكهرباء يمنع مرور التيار أثناء التنظيف.', fix:'أحسنت، افصل الجهاز ثم نظفه بقطعة جافة.'},
+  {pic:'🔩🔌👦', t:'إدخال مفتاح معدني في المقبس', ok:false, why:'المعدن موصل للكهرباء، فيكوّن دارة مع الكهرباء فتحدث صدمة قوية.', fix:'لا تُدخل أي شيء معدني في المقابس أبداً، واستعمل الأغطية الواقية.'},
+  {pic:'🔌🧊📺🌀', t:'توصيل عدة أجهزة كبيرة بمقسم واحد', ok:false, why:'يزيد الحمل على السلك فيسخن ويحدث حريق أو قصر، وهو من أسباب الحرائق.', fix:'وزّع الأجهزة الكبيرة على مقابس مختلفة، ولا تحمّل المقسم أكثر من طاقته.'},
+  {pic:'🪴🔌🧊', t:'إبعاد الأجهزة الكهربائية عن الماء والمصادر الحرارية', ok:true, why:'الماء يزيد خطر الصدمة، والحرارة تضر بالعزل وتسبب الحريق.', fix:'أحسنت، ضع الأجهزة بعيداً عن الماء ومصادر الحرارة كالشمس والفرن.'},
+  {pic:'🛠️⚡🧑', t:'إصلاح جهاز وهو موصول بالكهرباء', ok:false, why:'الأجزاء الداخلية قد تكون حية، فتحدث صدمة خطيرة للمصلح.', fix:'افصل الجهاز أولاً، واستدعِ مختصاً لإصلاح العطل.'},
+  {pic:'🪢⚡🚶', t:'الاقتراب من سلك كهربائي ساقط على الأرض', ok:false, why:'السلك الساقط يكون حياً، والاقتراب منه أو لمسه قد يكون قاتلاً.', fix:'ابتعد فوراً، وأبلغ الجهات المختصة ولا تلمس السلك ولا من حوله.'}
+];
+const sState = scenes.map(() => null);
+$('#scenes').innerHTML = scenes.map((s, i) => `
+  <div class="scene" id="sc${i}">
+    <div class="pic">${s.pic}</div>
+    <h3 style="margin-top:8px">${s.t}</h3>
+    <div class="judge">
+      <button class="yes" onclick="judge(${i},true)">✅ تصرف صحيح</button>
+      <button class="no" onclick="judge(${i},false)">❌ تصرف خاطئ</button>
+    </div>
+    <div class="reason" id="rs${i}"></div>
+  </div>`).join('');
+function judge(i, choice){
+  if(sState[i] !== null) return;
+  const s = scenes[i], right = choice === s.ok;
+  sState[i] = right;
+  const card = $('#sc' + i);
+  card.classList.add(right ? 'good' : 'bad');
+  if(!right){ card.classList.add('shake'); setTimeout(() => card.classList.remove('shake'), 450); }
+  card.querySelectorAll('.judge button').forEach(b => b.disabled = true);
+  const box = $('#rs' + i);
+  box.innerHTML = `<b>${right ? '✅ أحسنت!' : '❌ إجابة خاطئة'}</b><br>
+    <b>الصواب:</b> ${s.ok ? 'التصرف صحيح' : 'التصرف خاطئ'}.<br>
+    <b>السبب:</b> ${s.why}<br><b>الصح:</b> ${s.fix}`;
+  box.classList.add('show');
+  right ? sfx.ok() : sfx.bad();
+  speak((right ? 'أحسنت. ' : 'غلط. ') + (s.ok ? 'التصرف صحيح. ' : 'التصرف خاطئ. ') + s.why + ' ' + s.fix);
+  const done = sState.filter(x => x === true).length, total = sState.filter(x => x !== null).length;
+  $('#scScore').textContent = `النتيجة: ${done} من ${scenes.length} (أجبت عن ${total})`;
+  if(total === scenes.length){ sfx.win(); confetti(); speak(`انتهيت من الأسئلة، نتيجتك ${done} من ${scenes.length}`); }
+}
+
+// rules
+const rules = [
+  {ic:'🚫', t:'لا تلمس الأجهزة بيد مبللة أو وأنت واقف على أرض رطبة'},
+  {ic:'🔌', t:'افصل القابس بإمساك القابس نفسه، لا السلك'},
+  {ic:'👶', t:'غطِّ المقابس بأغطية واقية لحماية الأطفال'},
+  {ic:'🧰', t:'لا تصلح الأجهزة وهي موصولة، واستعن بمختص'},
+  {ic:'🪫', t:'لا تحمّل المقبس أو المقسم أكثر من طاقته'},
+  {ic:'🔥', t:'أبعد الأجهزة الكهربائية عن الماء والمصادر الحرارية'},
+  {ic:'🪢', t:'ابتعد عن الأسلاك الساقطة ولا تقترب منها'},
+  {ic:'👟', t:'ارتدِ أحذية مطاطية عازلة ترفع مقاومة الجسم'}
+];
+$('#rules').innerHTML = rules.map((r, i) => `
+  <div class="rule" onclick="tick(this,${i})"><div class="ic">${r.ic}</div><div>${r.t}</div></div>`).join('');
+function tick(el, i){
+  el.classList.toggle('ticked'); sfx.pop(); speak(rules[i].t);
+}
+</script>
+</body>
+</html>
